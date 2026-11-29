@@ -1,0 +1,27 @@
+FONTLOG for Anomancer
+=====================
+
+This file provides information on the Anomancer Font Software. It should be
+distributed along with the Anomancer fonts and any derivative works.
+
+
+Basic Font Information
+----------------------
+
+Anomancer is a 7-pixel serif pixel face of capitals, the menu font of
+La Leyenda del Chupacabra, with the accented capitals Spanish and German need.
+Lowercase letters map to the capitals.
+
+
+ChangeLog
+---------
+
+2026-11-29 Version 1.000
+- First release.
+
+
+Acknowledgements
+----------------
+
+N: explodi
+W: https://github.com/explodi/anomancer

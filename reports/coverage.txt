@@ -1,0 +1,10 @@
+Characters the game's labels use (origin/store-and-text, 23be00a 2026-11-29), against Anomancer's glyphs.
+
+de: uses ' ACDEGHIKLMNOPRSTUZÖÜ'
+de: all present
+en: uses ' ABCDEGILMNOPRSTUY'
+en: all present
+es: uses ' ABCDEGIJMNOPRSTUVÉÑÓ'
+es: all present
+
+All languages covered.

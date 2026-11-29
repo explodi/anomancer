@@ -1,0 +1,2 @@
+La Leyenda del Chupacabra, tools/build-fonts.py at origin/store-and-text (23be00a 2026-11-29):
+MENU_GLYPHS, MENU_ACCENTS, MENU_CAP_HEIGHT=7, MENU_LETTER_GAP=1, MENU_WORD_GAP=5
