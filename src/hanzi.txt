@@ -1,0 +1,275 @@
+# Hanzi for Simplified Chinese, copied pixel for pixel from Fusion Pixel Font
+# (github.com/TakWolf/fusion-pixel-font, 8 px proportional, zh_hans), whose
+# 8 px Simplified hanzi come from MisekiBitmap; both SIL OFL 1.1. Each fills
+# the kana's 8x8 cell (top=7, 8 rows). Written by tools/import_hanzi.py.
+# Format: see glyphfile.py.
+
+glyph U+4E00 一  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+........
+........
+........
+#######.
+........
+........
+........
+
+glyph U+4E0B 下  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+#######.
+...#....
+...##...
+...#.#..
+...#....
+...#....
+...#....
+
+glyph U+4F5C 作  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+..#.#...
+.#..###.
+##.##...
+.#..###.
+.#..#...
+.#..###.
+.#..#...
+
+glyph U+518D 再  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+#######.
+.#.#.#..
+.#####..
+.#.#.#..
+#######.
+.#...#..
+.#..##..
+
+glyph U+5206 分  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+..#.#...
+..#.#...
+.#...#..
+#.#####.
+...#.#..
+..#..#..
+##..##..
+
+glyph U+5236 制  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+.##...#.
+.####.#.
+#.#.#.#.
+.####.#.
+..#...#.
+#####.#.
+#.#.#.#.
+
+glyph U+5458 员  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+..###...
+..#.#...
+.#####..
+.#...#..
+.#.#.#..
+...#....
+###..##.
+
+glyph U+59CB 始  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+..#..#..
+..#..#..
+#####.#.
+.#.####.
+.##.....
+..#####.
+##..###.
+
+glyph U+5C40 局  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+.#####..
+.#...#..
+.#####..
+.#......
+.######.
+.##.#.#.
+#.###.#.
+
+glyph U+5E8F 序  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+....#...
+.######.
+.#.###..
+.#...#..
+.######.
+.#..#.#.
+#..##...
+
+glyph U+5F00 开  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+.#####..
+..#.#...
+..#.#...
+#######.
+..#.#...
+..#.#...
+.#..#...
+
+glyph U+5F97 得  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+.#.###..
+#..#.#..
+.######.
+##...#..
+.######.
+.#.#.#..
+.#..##..
+
+glyph U+603B 总  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+..#.#...
+.#####..
+.#...#..
+.#####..
+...#....
+##..#.#.
+#.###.#.
+
+glyph U+620F 戏  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+###.#.#.
+..#.#...
+#.#####.
+#.#.#...
+.#..#.#.
+#.#..#..
+...##.#.
+
+glyph U+6309 按  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+.#..#...
+#######.
+.##.#.#.
+.######.
+##.#.#..
+.#..##..
+####..#.
+
+glyph U+6700 最  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+.#####..
+.#...#..
+#######.
+.#.#..#.
+.#.##.#.
+####.#..
+...##.#.
+
+glyph U+6765 来  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+...#....
+#######.
+.#.#.#..
+...#....
+#######.
+..###...
+##.#.##.
+
+glyph U+6E38 游  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+#.#.#...
+.######.
+#.#.###.
+..##..#.
+##.#.#..
+#..####.
+#.##.#..
+
+glyph U+76D1 监  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+..#.#...
+#.#.###.
+#.##.#..
+..#...#.
+.#####..
+.#.#.#..
+#######.
+
+glyph U+7A0B 程  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+##.###..
+.#.#.#..
+#######.
+.#..#...
+##.###..
+##..#...
+.######.
+
+glyph U+7F6E 置  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+#######.
+#.#.#.#.
+#######.
+.#...#..
+.#####..
+.#...#..
+#######.
+
+glyph U+8BA1 计  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+.#...#..
+.....#..
+##.####.
+.#...#..
+.#...#..
+.##..#..
+.#...#..
+
+glyph U+8BBE 设  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+.#.###..
+...#.#..
+###..##.
+.#.###..
+.#.#.#..
+.#..#...
+.###.##.
+
+glyph U+9009 选  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+#..##...
+...###..
+..#.#...
+#######.
+.#.#.#..
+.##..##.
+#.#####.
+
+glyph U+91CD 重  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+..###...
+#######.
+.#.#.#..
+.#####..
+.#.#.#..
+..###...
+#######.
+
+glyph U+9879 项  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+...####.
+###.#...
+.#.####.
+.#.#..#.
+.####.#.
+##..#...
+...#..#.
+
+glyph U+9AD8 高  advance=8 top=7 family=both  Fusion Pixel Font 2026.11.10
+........
+...#....
+#######.
+..#.#...
+..###...
+#######.
+#.#.#.#.
+#.###.#.

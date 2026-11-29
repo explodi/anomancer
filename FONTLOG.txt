@@ -11,11 +11,21 @@ Basic Font Information
 Anomancer is the pixel font of La Leyenda del Chupacabra, from its original
 8x8 sheet: a 7-pixel serif with lowercase and digits (Anomancer), a plain face
 with squarer digits (Anomancer Sans), and in both, hiragana, katakana, kanji
-and punctuation.
+and punctuation, and the hanzi of the game's Simplified Chinese labels.
 
 
 ChangeLog
 ---------
+
+2026-11-29 Version 1.200
+- Simplified Chinese for La Leyenda del Chupacabra's labels: 27 hanzi
+  (一下作再分制员始局序开得总戏按最来游监程置计设选重项高, with the sheet's 人 数),
+  copied pixel for pixel from Fusion Pixel Font 2026.11.10 (8 px proportional,
+  zh_hans), whose Simplified hanzi come from MisekiBitmap, into the kana's
+  8x8 cell (src/hanzi.txt, tools/import_hanzi.py).
+- Drawn in the sheet's style: the full-width ，：；《》, set in the kana's cell.
+- charsets/zh-hans.txt: the build fails if the fonts lack a character of it.
+- The sheet's kanji and the game's glyphs are unchanged.
 
 2026-11-29 Version 1.100
 - Every glyph of the original sheet: serif lowercase and digits, the plain
@@ -36,3 +46,11 @@ Acknowledgements
 
 N: explodi
 W: https://github.com/explodi/anomancer
+
+N: TakWolf (Fusion Pixel Font, the source of the hanzi)
+W: https://github.com/TakWolf/fusion-pixel-font
+D: Copyright (c) 2022, TakWolf; SIL Open Font License 1.1
+
+N: Mark Li (MisekiBitmap, Fusion Pixel Font's 8 px Simplified Chinese hanzi)
+W: https://github.com/ItMarki/MisekiBitmap
+D: Copyright (c) 2023-2024 Mark Li; SIL Open Font License 1.1

@@ -10,7 +10,9 @@
 
 ![ひつじが いない…: a dark field, a fence, a farmhouse with a lit window, red eyes by the fence. 野に 黒い かげ。家に もどれ！](specimens/yoru.png)
 
-![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, ẞ ß – — • ° ª º in both families](specimens/added.png)
+![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, 《》，：；, ẞ ß – — • ° ª º in both families](specimens/added.png)
+
+![再来一局？ under a red moon: 得分 12, 最高分 45, a sheep and the creature on the plain, 《游戏》 按下开始](specimens/zaici.png)
 
 ![CUÁNTAS OVEJAS: sheep jumping a fence, one dark shape with red eyes among them. UNA DOS TRES Y ÄRGER IM STALL](specimens/sheep.png)
 
@@ -25,6 +27,9 @@ y su hermana Anomancer Sans. Libre bajo la SIL Open Font License.
 **日本語:** Anomancer は『La Leyenda del Chupacabra』のピクセルフォントです。
 ひらがな・カタカナ・漢字と、セリフ体（Anomancer）とサンセリフ体（Anomancer Sans）の英字が入っています。
 
+**中文：** Anomancer 是游戏《La Leyenda del Chupacabra》的像素字体，包含该游戏简体中文界面所用的汉字，
+取自 Fusion Pixel Font 的 8 像素简体中文字形（来自 MisekiBitmap）。
+
 ## What it is
 
 Anomancer is the pixel font of *La Leyenda del Chupacabra*, from its original
@@ -35,7 +40,7 @@ Anomancer is the pixel font of *La Leyenda del Chupacabra*, from its original
 | Capitals | the serif capitals the game's menus use, 7 px | plain capitals, 7 px |
 | Lowercase | serif lowercase, 5 px x-height | maps to the capitals |
 | Digits | serif digits | squarer digits |
-| Both | kana, kanji, Japanese and Latin punctuation | |
+| Both | kana, kanji, hanzi, Japanese, Chinese and Latin punctuation | |
 
 Both families have:
 
@@ -47,6 +52,12 @@ Both families have:
   ャュョッ ヮ ヵ ヶ), ー, ゛ ゜ and every voiced kana precomposed (が–ぽ, ガ–ポ, ゔ, ヴ), the
   marks set in the row above the kana as the sheet sets them; 、。・…「」『』〜！？.
 - **About 55 kanji** from the sheet (生 目 平 古 世 王 黒 野 血 神 …).
+- **The hanzi of La Leyenda del Chupacabra's Simplified Chinese labels**
+  ([charsets/zh-hans.txt](charsets/zh-hans.txt), not a full Chinese font),
+  copied pixel for pixel from [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)'s
+  8 px Simplified Chinese, whose hanzi come from MisekiBitmap (both SIL OFL 1.1),
+  and the full-width ，：；《》 drawn in the sheet's style. The sheet's kanji stay
+  as they are.
 
 [specimens/chart.png](specimens/chart.png) shows every cell of the sheet with the
 character it maps to, and every glyph drawn or composed for the fonts. A few
@@ -61,7 +72,7 @@ which the game redrew: Anomancer's J Q V X Z are the game's.
 | Units per em | 1000 | 10 (one pixel = 100 units) |
 | Cap height | 700 | 7 |
 | x-height (serif) | 500 | 5 |
-| Kana and kanji | -100 to 700 | an 8×8 cell, its last row below the baseline |
+| Kana, kanji and hanzi | -100 to 700 | an 8×8 cell, its last row below the baseline |
 | Accents over capitals | up to 1000 | 3 rows above the capitals |
 | Voicing marks over kana | up to 1100 | in the row above the kana |
 | Ascent / descent / line gap | 1100 / 300 / 0 | 11 / 3 / 0: a 14-pixel line |
@@ -97,6 +108,7 @@ Positioning *Disabled*. In a browser:
 | `src/sheet-map.txt` | Every cell of the sheet and its character |
 | `src/game.txt` | The serif capitals exactly as the game draws them |
 | `src/drawn.txt` | Glyphs drawn for characters the sheet lacks |
+| `src/hanzi.txt` | Hanzi from Fusion Pixel Font, written by `tools/import_hanzi.py` |
 
 To rebuild:
 
@@ -110,9 +122,20 @@ python3 -m venv .venv && .venv/bin/pip install fonttools brotli pillow freetype-
 `build.py` fails if any cell of the sheet is missing from the fonts or drawn
 differently, if either family lacks a character of
 [charsets/en-es-de-ja.txt](charsets/en-es-de-ja.txt) (everything English, Spanish,
-German and Japanese text needs, kanji aside), if any
+German and Japanese text needs, kanji aside) or of
+[charsets/zh-hans.txt](charsets/zh-hans.txt) (Chinese punctuation and the hanzi
+the game's labels use), if a hanzi leaves the 8×8 cell, if any
 point or advance is off the pixel grid, or if the game's glyphs differ from
 v1.000. `tools/check_coverage.py` checks the characters of the game's labels.
+
+A new hanzi comes from Fusion Pixel Font's
+`fusion-pixel-8px-proportional-zh_hans.ttf` (its release's
+`fusion-pixel-font-8px-proportional-ttf-*.zip`); add it to
+`charsets/zh-hans.txt`, then:
+
+```sh
+.venv/bin/python tools/import_hanzi.py path/to/fusion-pixel-8px-proportional-zh_hans.ttf path/to/locales/zh-Hans/labels.json
+```
 
 ## License
 

@@ -132,7 +132,7 @@ ccccccbbbbbb
 
 
 def specimen():
-    """A storm over the plain, and both families in three languages and kana."""
+    """A storm over the plain, and both families in three languages, kana and hanzi."""
     im = Image.new("RGB", (272, 168), NIGHT)
     d = ImageDraw.Draw(im)
     sky(im, 3, 70, 150, avoid=[(8, 0, 250, 136)])
@@ -147,6 +147,7 @@ def specimen():
     text(im, (10, 93), "チュパカブラが くる。 ひつじを まもれ！", (255, 200, 210))
     text(im, (10, 108), "ANOMANCER SANS  0123456789", (160, 200, 230), font=SANS)
     text(im, (10, 120), "PRESS START TO COUNT THE SHEEP", (160, 200, 230), font=SANS)
+    text(im, (10, 134), "按下开始，再来一局！", (255, 200, 210))
     ground(d, im, 156, seed=4)
     sprite(im, (228, 146), SHEEP, {"w": WOOL, "k": (40, 36, 40)}, 2)
     sprite(im, (200, 138), CREATURE, {"k": (8, 6, 12), "e": EYES}, 2)
@@ -174,6 +175,22 @@ def yoru():
     sprite(im, (120, 68), CREATURE, {"k": (6, 4, 10), "e": EYES}, 2)
     text(im, (8, 94), "ゲームオーバー？ まだ はやい。", (180, 170, 150))
     save(im, OUT / "yoru.png")
+
+
+def zaici():
+    """The end of a run, in Chinese: one more round?"""
+    im = Image.new("RGB", (240, 100), NIGHT)
+    d = ImageDraw.Draw(im)
+    sky(im, 17, 60, 64, avoid=[(8, 0, 200, 50)])
+    d.ellipse([214, 6, 228, 20], fill=EYES)
+    text(im, (10, 0), "再来一局？", BONE, 2)
+    text(im, (10, 26), "得分 12    最高分 45", (255, 200, 210))
+    text(im, (10, 38), "one more round? score, best", MUTED)
+    ground(d, im, 80, seed=5)
+    sprite(im, (150, 62), CREATURE, {"k": (6, 4, 10), "e": EYES}, 2)
+    sprite(im, (40, 68), SHEEP, {"w": WOOL, "k": (40, 36, 40)}, 2)
+    text(im, (10, 84), "《游戏》 按下开始", (180, 170, 150))
+    save(im, OUT / "zaici.png")
 
 
 def sheep():
@@ -237,8 +254,9 @@ def storm():
 
 
 def added():
-    """Close-up of the glyphs drawn for the four-language set, beside sheet kana."""
+    """Close-up of the glyphs drawn for the four-language set and Chinese, beside sheet kana."""
     lines = [("ぁぃぅぇぉ ゃゅょっ ゎ", TTF), ("ァィゥェォ ヮヵヶ ャュョッ", TTF), ("『よる』 〜 ー", TTF),
+             ("《游戏》，：；", TTF),
              ("ẞ ß  – — • ° ª º", TTF), ("ẞ ß – • ° ª º", SANS)]
     im = Image.new("RGB", (132, 16 * len(lines) + 4), NIGHT)
     for i, (line, font) in enumerate(lines):
@@ -250,6 +268,7 @@ if __name__ == "__main__":
     added()
     specimen()
     yoru()
+    zaici()
     sheep()
     farmer()
     storm()

@@ -1,4 +1,6 @@
 Copyright (c) explodi
+The hanzi: Fusion Pixel Font, Copyright (c) 2022, TakWolf (https://takwolf.com),
+and MisekiBitmap, Copyright (c) 2023-2024 Mark Li.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

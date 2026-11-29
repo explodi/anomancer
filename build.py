@@ -8,6 +8,7 @@ Sources, in order of precedence:
 - src/drawn.txt: glyphs drawn for characters the sheet lacks;
 - upstream/anomancer.gif, read through src/sheet-map.txt: every cell of the
   original sheet;
+- src/hanzi.txt: hanzi copied from Fusion Pixel Font (tools/import_hanzi.py);
 - glyphs composed here from those: voiced kana (base + ゛ or ゜ in the row above,
   as the sheet sets them), accented Latin letters (base + mark), ‘ „ and the
   sans ¡ ¿ (turned or lowered from their partners).
@@ -16,8 +17,9 @@ Writes fonts/Anomancer.ttf, fonts/AnomancerSans.ttf and their .woff2 (pixel
 outlines: 100 font units per pixel, 1000 per em) and fonts/*-sheet.png, then
 checks: every outline point and advance on the pixel grid; every glyph,
 rendered from the TTF by FreeType, equal to its pixels; every cell of the sheet
-in the font, drawn as on the sheet; the characters in REQUIRED present; and
-the game's 38 glyphs identical to v1.000.
+in the font, drawn as on the sheet; every hanzi in the kana's 8x8 cell; the
+characters in REQUIRED and charsets/ present; and the game's 38 glyphs
+identical to v1.000.
 """
 import datetime
 import re
@@ -38,13 +40,14 @@ from glyphfile import Glyph, read_glyphs
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
-VERSION = "1.100"
+VERSION = "1.200"
 RELEASE_DATE = datetime.datetime(2026, 11, 29, tzinfo=datetime.timezone.utc)
 UPM = 1000
 PX = 100                 # font units per pixel: the em is 10 pixels
 ASCENT = 11 * PX         # the voicing marks over the kana reach 11 pixels up
 DESCENT = 3 * PX
-COPYRIGHT = "Copyright (c) explodi"
+COPYRIGHT = ("Copyright (c) explodi. Hanzi from Fusion Pixel Font, Copyright (c) 2022, TakWolf, "
+             "and MisekiBitmap, Copyright (c) 2023-2024 Mark Li")
 LICENSE = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
            "This license is available with a FAQ at: https://openfontlicense.org")
 FAMILIES = {"serif": ("Anomancer", "Anomancer"), "sans": ("Anomancer Sans", "AnomancerSans")}
@@ -55,12 +58,13 @@ CELL_TOP = 7             # a cell's top edge, in pixels above the baseline (its 
 
 KANA = "".join(chr(c) for c in range(0x3041, 0x3097)) + "".join(chr(c) for c in range(0x30A1, 0x30F7))
 ACCENTED_UPPER = "ÁÉÍÓÚÜÑÄÖÀÈÌÒÙÂÊÎÔÛÇÃÕ"
-CHARSET = ROOT / "charsets" / "en-es-de-ja.txt"
+CHARSETS = sorted((ROOT / "charsets").glob("*.txt"))
 
 
 def charset():
-    """The characters every game in English, Spanish, German and Japanese needs."""
-    return " " + "".join(line.strip() for line in open(CHARSET, encoding="utf-8")
+    """The characters the fonts must have: everything English, Spanish, German and
+    Japanese text needs, and the Simplified Chinese of the game's labels."""
+    return " " + "".join(line.strip() for path in CHARSETS for line in open(path, encoding="utf-8")
                          if line.strip() and not line.startswith("#"))
 
 
@@ -242,6 +246,7 @@ def load():
     sheet, cells, placeholders = sheet_glyphs()
     game = read_glyphs(ROOT / "src" / "game.txt", "game")
     drawn = read_glyphs(ROOT / "src" / "drawn.txt", "drawn")
+    hanzi = read_glyphs(ROOT / "src" / "hanzi.txt", "hanzi")
     # The game redrew a few serif capitals (J Q V X Z). Its versions win, so the
     # game's text stays as it was; the sheet's are kept on private-use code points.
     game_px = {g.char: normalised(set(g.pixels())) for g in game}
@@ -256,7 +261,7 @@ def load():
         if family == "serif" and ch in alternates:
             cells[key] = (alternates[ch], family, conf)
     merged = {}
-    for g in game + drawn + sheet:   # first wins
+    for g in game + drawn + sheet + hanzi:   # first wins: the sheet's kanji stay
         merged.setdefault((g.char, g.family), g)
     glyphs = compose(list(merged.values()))
     return glyphs, sheet, cells, placeholders, game, alternates
@@ -456,8 +461,16 @@ def check_sheet(paths, cells):
     return count
 
 
+def check_cells(glyphs):
+    """Every hanzi fills the kana's 8x8 cell and no more: columns 0-7, rows -1 to 6."""
+    for g in glyphs:
+        if g.source == "hanzi":
+            assert all(0 <= x < CELL and -1 <= y < CELL_TOP for x, y in g.pixels()), f"{g.char} leaves the cell"
+            assert g.advance in (CELL, CELL + 1), f"{g.char}: advance {g.advance}"
+
+
 def check_required(paths):
-    """Both families have charsets/en-es-de-ja.txt and the list above, and every
+    """Both families have the characters of charsets/ and the list above, and every
     full-width form the sheet doesn't draw is its ASCII character's glyph."""
     for fam, path in paths.items():
         cmap = TTFont(path).getBestCmap()
@@ -518,6 +531,7 @@ def main():
         sheet_png(chars, FONTS / f"{stem}-sheet.png")
         paths[family] = path
     n = check_sheet(paths, cells)
+    check_cells(glyphs)
     check_required(paths)
     v1 = check_v1000(paths["serif"], game)
     unique = len({ch for ch, _, _ in cells.values()})

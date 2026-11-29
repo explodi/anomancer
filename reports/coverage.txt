@@ -1,4 +1,4 @@
-Characters La Leyenda del Chupacabra's labels use (origin/store-and-text, d6cb451 2026-11-29), against fonts/Anomancer.ttf.
+Characters La Leyenda del Chupacabra's labels use (HEAD, 8eeb19c 2026-11-29), against fonts/Anomancer.ttf.
 
 de: uses ' ACDEGHIKLMNOPRSTUZÖÜ'
 de: all present
@@ -6,7 +6,9 @@ en: uses ' ABCDEGILMNOPRSTUY'
 en: all present
 es: uses ' ABCDEGIJMNOPRSTUVÉÑÓ'
 es: all present
-ja (not yet committed): uses 'IUいうおしちてどもをアィイオクグゲコサザシジスセタッデトバプベミムュョラリレロンー'
-ja (not yet committed): all present
+ja: uses 'IUいうおしちてどもをアィイオクグゲコサザシジスセタッデトプベミムュョラリレロンー'
+ja: all present
+zh-Hans (not yet committed): uses 'IU一下人作再分制员始局序开得总戏按数最来游监程置计设选重项高'
+zh-Hans (not yet committed): all present
 
 All covered.
