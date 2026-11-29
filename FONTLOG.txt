@@ -20,8 +20,9 @@ ChangeLog
 2026-11-29 Version 1.100
 - Every glyph of the original sheet: serif lowercase and digits, the plain
   capitals and digits (Anomancer Sans), kana, kanji and punctuation.
-- Drawn in the sheet's style: ー, ぁぃぅぇぉ, 「」, ß, the remaining ASCII
-  punctuation and « »; composed: voiced kana, Latin accents for Spanish,
+- Drawn in the sheet's style: ー, ぁぃぅぇぉ ゎ ヮ ヵ ヶ, 「」『』〜, ß ẞ, ª º ° • –,
+  the remaining ASCII punctuation and « »; the full-width ASCII forms map to
+  the ASCII glyphs; composed: voiced kana, Latin accents for Spanish,
   German, French, Portuguese and Italian, ‘ „, and the sans ¡ ¿.
 - The line grows to 11 pixels above the baseline for the voicing marks.
 - The game's capitals, accents, ¡ ¿ and space are unchanged from 1.000.

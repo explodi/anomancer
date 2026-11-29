@@ -55,6 +55,15 @@ CELL_TOP = 7             # a cell's top edge, in pixels above the baseline (its 
 
 KANA = "".join(chr(c) for c in range(0x3041, 0x3097)) + "".join(chr(c) for c in range(0x30A1, 0x30F7))
 ACCENTED_UPPER = "ÁÉÍÓÚÜÑÄÖÀÈÌÒÙÂÊÎÔÛÇÃÕ"
+CHARSET = ROOT / "charsets" / "en-es-de-ja.txt"
+
+
+def charset():
+    """The characters every game in English, Spanish, German and Japanese needs."""
+    return " " + "".join(line.strip() for line in open(CHARSET, encoding="utf-8")
+                         if line.strip() and not line.startswith("#"))
+
+
 REQUIRED = (
     "".join(chr(c) for c in range(0x20, 0x7F))
     + ACCENTED_UPPER + ACCENTED_UPPER.lower() + "ß¡¿“”‘’„‚«»"
@@ -267,12 +276,19 @@ def family_glyphs(glyphs, family):
 
 
 def cmap_for(family, chars):
-    """Characters the font maps to another's glyph: the sans has no lowercase."""
+    """Characters the font maps to another's glyph: the sans has no lowercase,
+    and the full-width ASCII forms the sheet doesn't draw take the ASCII glyphs."""
     extra = {}
     if family == "sans":
-        for ch in "abcdefghijklmnopqrstuvwxyz" + ACCENTED_UPPER.lower():
-            if ch.upper() in chars:
+        for ch in "abcdefghijklmnopqrstuvwxyz" + ACCENTED_UPPER.lower() + "ß":
+            if ch.upper() in chars and ch not in chars:
                 extra[ch] = ch.upper()
+    for cp in range(0xFF01, 0xFF5F):
+        wide, narrow = chr(cp), chr(cp - 0xFEE0)
+        if wide not in chars:
+            target = extra.get(narrow, narrow)
+            if target in chars:
+                extra[wide] = target
     return extra
 
 
@@ -441,10 +457,15 @@ def check_sheet(paths, cells):
 
 
 def check_required(paths):
+    """Both families have charsets/en-es-de-ja.txt and the list above, and every
+    full-width form the sheet doesn't draw is its ASCII character's glyph."""
     for fam, path in paths.items():
         cmap = TTFont(path).getBestCmap()
-        missing = [ch for ch in REQUIRED if ord(ch) not in cmap]
+        missing = [ch for ch in REQUIRED + charset() if ord(ch) not in cmap]
         assert not missing, f"{fam} lacks {''.join(missing)!r}"
+        for cp in range(0xFF01, 0xFF5F):
+            if cmap[cp] != f"uni{cp:04X}":
+                assert cmap[cp] == cmap[cp - 0xFEE0], (fam, chr(cp))
 
 
 def check_v1000(path, game):

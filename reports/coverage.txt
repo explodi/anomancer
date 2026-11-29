@@ -1,4 +1,4 @@
-Characters La Leyenda del Chupacabra's labels use (origin/store-and-text, 23be00a 2026-11-29), against fonts/Anomancer.ttf.
+Characters La Leyenda del Chupacabra's labels use (origin/store-and-text, d6cb451 2026-11-29), against fonts/Anomancer.ttf.
 
 de: uses ' ACDEGHIKLMNOPRSTUZÖÜ'
 de: all present

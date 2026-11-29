@@ -129,7 +129,7 @@ r09c07  U+201A ‚  both  uncertain
 r10c00  U+751F 生  both  sure
 r10c01  U+540C 同  both  likely
 r10c02  U+5B9F 実  both  likely
-r10c03  U+76F8 相  both  uncertain
+r10c03  U+59D3 姓  both  uncertain
 r10c04  U+82F1 英  both  likely
 r10c05  U+76EE 目  both  sure
 r10c06  U+4F1A 会  both  likely

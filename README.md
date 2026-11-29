@@ -10,6 +10,8 @@
 
 ![ひつじが いない…: a dark field, a fence, a farmhouse with a lit window, red eyes by the fence. 野に 黒い かげ。家に もどれ！](specimens/yoru.png)
 
+![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, ẞ ß – — • ° ª º in both families](specimens/added.png)
+
 ![CUÁNTAS OVEJAS: sheep jumping a fence, one dark shape with red eyes among them. UNA DOS TRES Y ÄRGER IM STALL](specimens/sheep.png)
 
 ![QUIÉN ANDA AHÍ: a farmer with a shotgun by a lit farmhouse, two red eyes in the dark. NADIE SOLO EL VIENTO](specimens/farmer.png)
@@ -39,10 +41,11 @@ Both families have:
 
 - **Latin accents** for Spanish, German, French, Portuguese and Italian:
   Á É Í Ó Ú Ü Ñ Ä Ö À È Ì Ò Ù Â Ê Î Ô Û Ç Ã Õ and their lowercase, ß, ¡ ¿.
-- **ASCII**, every printable character, and “ ” ‘ ’ „ ‚ « » — · … © ® ™.
-- **Hiragana and katakana**, with the small kana (ぁぃぅぇぉ ゃゅょっ ァィゥェォ
-  ャュョッ), ー, ゛ ゜ and every voiced kana precomposed (が–ぽ, ガ–ポ, ゔ, ヴ), the marks
-  set in the row above the kana as the sheet sets them; 、。・…「」！？.
+- **ASCII**, every printable character, its full-width forms (U+FF01–U+FF5E,
+  drawn as ASCII), ẞ ª º ° • and “ ” ‘ ’ „ ‚ « » – — · … © ® ™.
+- **Hiragana and katakana**, with the small kana (ぁぃぅぇぉ ゃゅょっ ゎ ァィゥェォ
+  ャュョッ ヮ ヵ ヶ), ー, ゛ ゜ and every voiced kana precomposed (が–ぽ, ガ–ポ, ゔ, ヴ), the
+  marks set in the row above the kana as the sheet sets them; 、。・…「」『』〜！？.
 - **About 55 kanji** from the sheet (生 目 平 古 世 王 黒 野 血 神 …).
 
 [specimens/chart.png](specimens/chart.png) shows every cell of the sheet with the
@@ -105,7 +108,9 @@ python3 -m venv .venv && .venv/bin/pip install fonttools brotli pillow freetype-
 ```
 
 `build.py` fails if any cell of the sheet is missing from the fonts or drawn
-differently, if a character in its list of required ones is missing, if any
+differently, if either family lacks a character of
+[charsets/en-es-de-ja.txt](charsets/en-es-de-ja.txt) (everything English, Spanish,
+German and Japanese text needs, kanji aside), if any
 point or advance is off the pixel grid, or if the game's glyphs differ from
 v1.000. `tools/check_coverage.py` checks the characters of the game's labels.
 

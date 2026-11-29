@@ -236,7 +236,18 @@ def storm():
     save(im, OUT / "storm.png")
 
 
+def added():
+    """Close-up of the glyphs drawn for the four-language set, beside sheet kana."""
+    lines = [("ぁぃぅぇぉ ゃゅょっ ゎ", TTF), ("ァィゥェォ ヮヵヶ ャュョッ", TTF), ("『よる』 〜 ー", TTF),
+             ("ẞ ß  – — • ° ª º", TTF), ("ẞ ß – • ° ª º", SANS)]
+    im = Image.new("RGB", (132, 16 * len(lines) + 4), NIGHT)
+    for i, (line, font) in enumerate(lines):
+        text(im, (4, 2 + 16 * i), line, BONE if font == TTF else (160, 200, 230), font=font)
+    save(im, OUT / "added.png", scale=8)
+
+
 if __name__ == "__main__":
+    added()
     specimen()
     yoru()
     sheep()

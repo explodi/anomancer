@@ -1,0 +1,20 @@
+# Every character a game in English, Spanish, German and Japanese needs.
+# The build fails if the font lacks any of them. Lines starting with '#' are
+# comments; every other non-space character is required. Kanji are not required.
+
+# Printable ASCII
+!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+# Spanish
+ÁÉÍÓÚÜÑáéíóúüñ¡¿ªº«»
+# German
+ÄÖÜäöüßẞ„“‚‘»«–—
+# Typography
+’“”…·•°
+# Hiragana, with the small forms
+ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわをんゔ
+# Katakana, with the small forms
+ァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロヮワヲンヴヵヶ
+# Marks and punctuation
+ー゛゜、。「」『』・…〜
+# Full-width ASCII forms
+！＂＃＄％＆＇（）＊＋，－．／０１２３４５６７８９：；＜＝＞？＠ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ［＼］＾＿｀ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ｛｜｝～
