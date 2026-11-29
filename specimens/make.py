@@ -18,6 +18,7 @@ import render  # noqa: E402
 
 OUT = ROOT / "specimens"
 TTF = ROOT / "fonts" / "Anomancer.ttf"
+SANS = ROOT / "fonts" / "AnomancerSans.ttf"
 EM = 10          # one font pixel per screen pixel
 
 NIGHT = (14, 12, 26)
@@ -34,19 +35,20 @@ MUTED = (130, 120, 150)
 EMBER = (255, 170, 60)
 
 
-def mask(s, scale=1):
-    """The text's pixels in a 10-row frame: 3 rows of accent headroom, then the
-    7-row capitals, the last row on the baseline."""
-    m = render.line(TTF, s, EM).point(lambda v: 255 if v else 0).convert("1")
+def mask(s, scale=1, font=TTF):
+    """The text's pixels in the font's 14-row line: 11 rows above the baseline
+    (the voicing marks over the kana reach the top), 3 below. Capitals stand on
+    rows 4-10."""
+    m = render.line(font, s, EM).point(lambda v: 255 if v else 0).convert("1")
     return m.resize((m.width * scale, m.height * scale), Image.NEAREST) if scale > 1 else m
 
 
-def width(s, scale=1):
-    return render.advance(TTF, s, EM) * scale
+def width(s, scale=1, font=TTF):
+    return render.advance(font, s, EM) * scale
 
 
-def text(im, xy, s, color, scale=1, shadow=None):
-    m = mask(s, scale)
+def text(im, xy, s, color, scale=1, shadow=None, font=TTF):
+    m = mask(s, scale, font)
     if shadow:
         im.paste(shadow, (xy[0] + scale, xy[1] + scale), m)
     im.paste(color, xy, m)
@@ -130,21 +132,48 @@ ccccccbbbbbb
 
 
 def specimen():
-    """A storm over the plain, and the alphabet in three languages."""
-    im = Image.new("RGB", (264, 116), NIGHT)
+    """A storm over the plain, and both families in three languages and kana."""
+    im = Image.new("RGB", (272, 168), NIGHT)
     d = ImageDraw.Draw(im)
-    sky(im, 3, 60, 96, avoid=[(8, 0, 256, 90)])
-    bolt(d, 250, 0, 60, 9)
-    centered(im, 0, "ANOMANCER", BONE, 2, shadow=(60, 40, 80))
-    text(im, (12, 24), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", BONE)
-    text(im, (12, 36), "ÁÉÍÓÚ ÜÑ ÄÖ ¡ ¿", EMBER)
-    text(im, (12, 50), "LA NOCHE MÁS OSCURA DEL AÑO", (200, 190, 230))
-    text(im, (12, 61), "ÄNDERN ÖFFNEN MENÜ PUNKTESTÄNDE", (200, 190, 230))
-    text(im, (12, 72), "PRESS START TO COUNT THE SHEEP", (200, 190, 230))
-    ground(d, im, 104, seed=4)
-    sprite(im, (220, 94), SHEEP, {"w": WOOL, "k": (40, 36, 40)}, 2)
-    sprite(im, (192, 86), CREATURE, {"k": (8, 6, 12), "e": EYES}, 2)
+    sky(im, 3, 70, 150, avoid=[(8, 0, 250, 136)])
+    bolt(d, 260, 0, 60, 9)
+    centered(im, -6, "ANOMANCER", BONE, 2, shadow=(60, 40, 80))
+    text(im, (10, 20), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", BONE)
+    text(im, (10, 31), "abcdefghijklmnopqrstuvwxyz", BONE)
+    text(im, (10, 42), "0123456789 ¡¿!? &", EMBER)
+    text(im, (10, 53), "ÁÉÍÓÚ ÜÑ ÄÖ áéíóú üñ äöß", EMBER)
+    text(im, (10, 67), "La noche más oscura del año", (200, 190, 230))
+    text(im, (10, 79), "ÄNDERN ÖFFNEN MENÜ PUNKTESTÄNDE", (200, 190, 230))
+    text(im, (10, 93), "チュパカブラが くる。 ひつじを まもれ！", (255, 200, 210))
+    text(im, (10, 108), "ANOMANCER SANS  0123456789", (160, 200, 230), font=SANS)
+    text(im, (10, 120), "PRESS START TO COUNT THE SHEEP", (160, 200, 230), font=SANS)
+    ground(d, im, 156, seed=4)
+    sprite(im, (228, 146), SHEEP, {"w": WOOL, "k": (40, 36, 40)}, 2)
+    sprite(im, (200, 138), CREATURE, {"k": (8, 6, 12), "e": EYES}, 2)
     save(im, ROOT / "specimen.png")
+
+
+def yoru():
+    """Night in the countryside, in Japanese: the sheep are gone."""
+    im = Image.new("RGB", (240, 112), NIGHT)
+    d = ImageDraw.Draw(im)
+    sky(im, 13, 60, 70, avoid=[(8, 0, 232, 62)])
+    d.ellipse([214, 6, 228, 20], fill=MOON)
+    d.ellipse([219, 4, 232, 18], fill=NIGHT)
+    text(im, (8, 2), "ひつじが いない…", BONE, 2)
+    text(im, (8, 30), "野に 黒い かげ。 家に もどれ！", (255, 200, 210))
+    text(im, (8, 43), "the sheep are gone.", MUTED)
+    text(im, (8, 54), "a black shape. run home!", MUTED)
+    ground(d, im, 86, seed=11)
+    d.line([0, 80, 240, 80], fill=DUST)
+    for x in range(4, 240, 12):
+        d.line([x, 76, x, 86], fill=DUST)
+    d.rectangle([186, 62, 220, 86], fill=(54, 40, 34))
+    d.polygon([(182, 62), (203, 50), (224, 62)], fill=(74, 50, 40))
+    d.rectangle([192, 68, 199, 75], fill=EMBER)
+    sprite(im, (120, 68), CREATURE, {"k": (6, 4, 10), "e": EYES}, 2)
+    text(im, (8, 94), "ゲームオーバー？ まだ はやい。", (180, 170, 150))
+    save(im, OUT / "yoru.png")
 
 
 def sheep():
@@ -209,6 +238,7 @@ def storm():
 
 if __name__ == "__main__":
     specimen()
+    yoru()
     sheep()
     farmer()
     storm()

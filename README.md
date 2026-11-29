@@ -3,9 +3,12 @@
 > Cut from old menu buttons and lit by lightning,
 > seven pixels of serif stand along the line like fence posts at midnight.
 > They count sheep in Spanish, lose them in German,
-> and keep to capitals, because something out there is listening.
+> whisper in kana when the fields go dark,
+> and keep their capitals for when something out there is listening.
 
-![ANOMANCER over a stormy plain: the alphabet, ÁÉÍÓÚ ÜÑ ÄÖ ¡ ¿, LA NOCHE MÁS OSCURA DEL AÑO, ÄNDERN ÖFFNEN MENÜ PUNKTESTÄNDE](specimen.png)
+![ANOMANCER over a stormy plain: capitals, lowercase, digits, accents, Spanish, German and Japanese lines, and Anomancer Sans](specimen.png)
+
+![ひつじが いない…: a dark field, a fence, a farmhouse with a lit window, red eyes by the fence. 野に 黒い かげ。家に もどれ！](specimens/yoru.png)
 
 ![CUÁNTAS OVEJAS: sheep jumping a fence, one dark shape with red eyes among them. UNA DOS TRES Y ÄRGER IM STALL](specimens/sheep.png)
 
@@ -13,22 +16,40 @@
 
 ![TORMENTA: lightning over the plain, SÜSSE TRÄUME SCHÄFCHEN, three sheep asleep](specimens/storm.png)
 
-**Español:** Anomancer es la fuente de los menús de La Leyenda del Chupacabra: mayúsculas
-con serifa de 7 píxeles, con Á É Í Ó Ú Ü Ñ ¡ ¿ y Ä Ö, libre bajo la SIL Open Font License.
+**Español:** Anomancer es la fuente de La Leyenda del Chupacabra: una serifa de 7 píxeles
+con minúsculas, cifras, acentos (Á É Í Ó Ú Ü Ñ Ä Ö ß ¡ ¿…), hiragana, katakana y kanji,
+y su hermana Anomancer Sans. Libre bajo la SIL Open Font License.
+
+**日本語:** Anomancer は『La Leyenda del Chupacabra』のピクセルフォントです。
+ひらがな・カタカナ・漢字と、セリフ体（Anomancer）とサンセリフ体（Anomancer Sans）の英字が入っています。
 
 ## What it is
 
-Anomancer is the menu font of *La Leyenda del Chupacabra*, the pixel serif its
-PRESS START, OPTIONS and SCORE were drawn in, now a font file:
+Anomancer is the pixel font of *La Leyenda del Chupacabra*, from its original
+8×8 sheet (`upstream/anomancer.gif`), in two families built from one source:
 
-- **A–Z**, capitals 7 pixels tall, most 6 to 8 pixels wide.
-- **Á É Í Ó Ú Ü Ñ ¡ ¿** for Spanish and **Ä Ö Ü** for German, their accents in
-  three rows of headroom above the capitals.
-- **Lowercase isn't drawn**: a–z, á é í ó ú ü ñ ä ö map to the capitals, so any
-  text comes out in capitals.
+| | **Anomancer** | **Anomancer Sans** |
+| --- | --- | --- |
+| Capitals | the serif capitals the game's menus use, 7 px | plain capitals, 7 px |
+| Lowercase | serif lowercase, 5 px x-height | maps to the capitals |
+| Digits | serif digits | squarer digits |
+| Both | kana, kanji, Japanese and Latin punctuation | |
 
-It has no digits and no punctuation besides ¡ and ¿ (no . , : ! ?), as the game
-never needed them.
+Both families have:
+
+- **Latin accents** for Spanish, German, French, Portuguese and Italian:
+  Á É Í Ó Ú Ü Ñ Ä Ö À È Ì Ò Ù Â Ê Î Ô Û Ç Ã Õ and their lowercase, ß, ¡ ¿.
+- **ASCII**, every printable character, and “ ” ‘ ’ „ ‚ « » — · … © ® ™.
+- **Hiragana and katakana**, with the small kana (ぁぃぅぇぉ ゃゅょっ ァィゥェォ
+  ャュョッ), ー, ゛ ゜ and every voiced kana precomposed (が–ぽ, ガ–ポ, ゔ, ヴ), the marks
+  set in the row above the kana as the sheet sets them; 、。・…「」！？.
+- **About 55 kanji** from the sheet (生 目 平 古 世 王 黒 野 血 神 …).
+
+[specimens/chart.png](specimens/chart.png) shows every cell of the sheet with the
+character it maps to, and every glyph drawn or composed for the fonts. A few
+sheet cells have no known character yet and sit on private-use code points
+(U+E000, U+E001); so do the sheet's own versions of J Q V X Z (U+E010–U+E014),
+which the game redrew: Anomancer's J Q V X Z are the game's.
 
 ## Metrics
 
@@ -36,9 +57,12 @@ never needed them.
 | --- | --- | --- |
 | Units per em | 1000 | 10 (one pixel = 100 units) |
 | Cap height | 700 | 7 |
-| Accent headroom | 700 to 1000 | 3 rows above the capitals |
-| Ascent / descent / line gap | 1000 / 300 / 0 | 10 / 3 / 0 |
-| Advance | glyph width + 100 | a 1-pixel gap between letters |
+| x-height (serif) | 500 | 5 |
+| Kana and kanji | -100 to 700 | an 8×8 cell, its last row below the baseline |
+| Accents over capitals | up to 1000 | 3 rows above the capitals |
+| Voicing marks over kana | up to 1100 | in the row above the kana |
+| Ascent / descent / line gap | 1100 / 300 / 0 | 11 / 3 / 0: a 14-pixel line |
+| Advance | Latin: glyph width + 100; kana: 800 (900 where the ink reaches the cell's edge) | |
 | Space | 400 | 5 blank pixels between words |
 
 ## Using it as a pixel font
@@ -47,31 +71,43 @@ never needed them.
   is one screen pixel.
 - Turn **antialiasing and hinting off**, and use **nearest filtering** when the
   text is drawn into a texture that gets scaled.
-- Put text at **whole-pixel positions**.
+- Put text at **whole-pixel positions**, and give lines with voiced kana the
+  full 14-pixel line.
 
 In Godot, import the TTF with Antialiasing *None*, Hinting *None* and Subpixel
 Positioning *Disabled*. In a browser:
 
 ```css
 @font-face { font-family: Anomancer; src: url(Anomancer.woff2) format("woff2"); }
-.menu { font: 20px/26px Anomancer; -webkit-font-smoothing: none; font-smooth: never; }
+@font-face { font-family: "Anomancer Sans"; src: url(AnomancerSans.woff2) format("woff2"); }
+.menu { font: 20px/28px Anomancer; -webkit-font-smoothing: none; font-smooth: never; }
 ```
 
 ## Files
 
 | File | What |
 | --- | --- |
-| `fonts/Anomancer.ttf`, `fonts/Anomancer.woff2` | The font, as pixel outlines |
-| `fonts/Anomancer-sheet.png` | Every glyph, at 4× |
-| `src/glyphs.txt` | Every glyph as rows of `#` and `.` |
+| `fonts/Anomancer.ttf`, `.woff2` | Anomancer |
+| `fonts/AnomancerSans.ttf`, `.woff2` | Anomancer Sans |
+| `fonts/*-sheet.png` | Every glyph of each family, at 4× |
+| `upstream/anomancer.gif` | The original sheet |
+| `src/sheet-map.txt` | Every cell of the sheet and its character |
+| `src/game.txt` | The serif capitals exactly as the game draws them |
+| `src/drawn.txt` | Glyphs drawn for characters the sheet lacks |
 
 To rebuild:
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install fonttools brotli pillow freetype-py
-.venv/bin/python build.py            # fonts/, checked by rendering every glyph from the TTF
-.venv/bin/python specimens/make.py   # specimen.png and specimens/, rendered from the TTF
+.venv/bin/python build.py            # fonts/, with the checks below
+.venv/bin/python specimens/make.py   # specimen.png and specimens/, rendered from the TTFs
+.venv/bin/python specimens/chart.py  # specimens/chart.png
 ```
+
+`build.py` fails if any cell of the sheet is missing from the fonts or drawn
+differently, if a character in its list of required ones is missing, if any
+point or advance is off the pixel grid, or if the game's glyphs differ from
+v1.000. `tools/check_coverage.py` checks the characters of the game's labels.
 
 ## License
 

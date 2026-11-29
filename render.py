@@ -8,7 +8,8 @@ high, although FreeType's bitmap is right.
 import freetype
 from PIL import Image
 
-EM_ABOVE = 1.0      # the frame's top, in ems above the baseline (the accent headroom)
+EM_ABOVE = 1.1      # the frame's top, in ems above the baseline (the font's ascent)
+EM_BELOW = 0.3      # the frame's bottom, in ems below it (its descent)
 
 
 def _face(path, size):
@@ -18,8 +19,8 @@ def _face(path, size):
 
 
 def line(path, text, size, mono=True, pad=0):
-    """Renders text on one line. Returns an 'L' image size pixels tall (the
-    frame: EM_ABOVE ems above the baseline) as wide as the text's
+    """Renders text on one line. Returns an 'L' image as tall as the font's
+    line (EM_ABOVE ems above the baseline, EM_BELOW below) and as wide as the text's
     advances, plus pad pixels on each side. Glyphs sit at the nearest whole
     pixel to their unhinted pen position."""
     face = _face(path, size)
@@ -42,7 +43,7 @@ def line(path, text, size, mono=True, pad=0):
         placed.append((int(pen + 0.5) + g.bitmap_left, baseline - g.bitmap_top, rows))
         pen += g.linearHoriAdvance / 65536
     width = max([int(pen + 0.5) + pad] + [x + len(r[0]) for x, _, r in placed if r])
-    im = Image.new("L", (max(width, 1), size), 0)
+    im = Image.new("L", (max(width, 1), baseline + round(size * EM_BELOW)), 0)
     px = im.load()
     for x0, y0, rows in placed:
         for dy, row in enumerate(rows):

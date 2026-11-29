@@ -8,13 +8,23 @@ distributed along with the Anomancer fonts and any derivative works.
 Basic Font Information
 ----------------------
 
-Anomancer is a 7-pixel serif pixel face of capitals, the menu font of
-La Leyenda del Chupacabra, with the accented capitals Spanish and German need.
-Lowercase letters map to the capitals.
+Anomancer is the pixel font of La Leyenda del Chupacabra, from its original
+8x8 sheet: a 7-pixel serif with lowercase and digits (Anomancer), a plain face
+with squarer digits (Anomancer Sans), and in both, hiragana, katakana, kanji
+and punctuation.
 
 
 ChangeLog
 ---------
+
+2026-11-29 Version 1.100
+- Every glyph of the original sheet: serif lowercase and digits, the plain
+  capitals and digits (Anomancer Sans), kana, kanji and punctuation.
+- Drawn in the sheet's style: ー, ぁぃぅぇぉ, 「」, ß, the remaining ASCII
+  punctuation and « »; composed: voiced kana, Latin accents for Spanish,
+  German, French, Portuguese and Italian, ‘ „, and the sans ¡ ¿.
+- The line grows to 11 pixels above the baseline for the voicing marks.
+- The game's capitals, accents, ¡ ¿ and space are unchanged from 1.000.
 
 2026-11-29 Version 1.000
 - First release.

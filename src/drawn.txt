@@ -1,0 +1,311 @@
+# Glyphs drawn for Anomancer in the sheet's style, for characters the sheet
+# doesn't have. Capitals stand 7 pixels tall (top=7), kana fill an 8x8 cell
+# whose last row hangs one pixel below the baseline (top=7, 8 rows).
+# Format: see glyphfile.py.
+
+# --- Japanese ---------------------------------------------------------------
+
+glyph U+30FC ー  advance=8 top=7 family=both  the long-vowel mark, across the kana's middle
+........
+........
+........
+........
+#######.
+........
+........
+........
+
+glyph U+300C 「  advance=8 top=7 family=both
+..####..
+..#.....
+..#.....
+..#.....
+..#.....
+........
+........
+........
+
+glyph U+300D 」  advance=8 top=7 family=both
+........
+........
+........
+....#...
+....#...
+....#...
+....#...
+.####...
+
+glyph U+3041 ぁ  advance=8 top=7 family=both  small あ, in the small katakana's 5x5 box
+........
+........
+........
+..#.....
+.####...
+..###...
+.#.#.#..
+..##....
+
+glyph U+3043 ぃ  advance=8 top=7 family=both  small い
+........
+........
+........
+.#......
+.#...#..
+.#....#.
+.#......
+..#.....
+
+glyph U+3045 ぅ  advance=8 top=7 family=both  small う
+........
+........
+........
+..###...
+........
+.####...
+....#...
+..##....
+
+glyph U+3047 ぇ  advance=8 top=7 family=both  small え
+........
+........
+........
+..###...
+........
+.####...
+..##....
+.#.##...
+
+glyph U+3049 ぉ  advance=8 top=7 family=both  small お
+........
+........
+........
+..#..#..
+.####...
+..###...
+.##.#...
+..##....
+
+# --- Latin punctuation, for both families -------------------------------------
+
+glyph U+0022 "  advance=6 top=7 family=both
+##.##
+##.##
+#..#.
+
+glyph U+003B ;  advance=3 top=6 family=both
+.##
+.##
+...
+...
+.##
+.##
+..#
+.#.
+
+glyph U+0028 (  advance=4 top=7 family=both
+..#
+.##
+##.
+##.
+##.
+##.
+.##
+..#
+
+glyph U+0029 )  advance=4 top=7 family=both
+#..
+##.
+.##
+.##
+.##
+.##
+##.
+#..
+
+glyph U+002F /  advance=7 top=7 family=both
+.....##
+....##.
+...##..
+..##...
+.##....
+##.....
+#......
+
+glyph U+005C \  advance=7 top=7 family=both
+##.....
+.##....
+..##...
+...##..
+....##.
+.....##
+......#
+
+glyph U+002B +  advance=7 top=6 family=both
+..##..
+..##..
+######
+..##..
+..##..
+
+glyph U+0025 %  advance=8 top=7 family=both
+##...##
+##..##.
+...##..
+..##...
+.##....
+##..##.
+#...##.
+
+glyph U+0023 #  advance=8 top=7 family=both
+.##.##.
+#######
+.##.##.
+.##.##.
+#######
+.##.##.
+.......
+
+glyph U+002A *  advance=7 top=7 family=both
+..##..
+##..##
+.####.
+######
+.####.
+##..##
+..##..
+
+glyph U+0040 @  advance=8 top=7 family=both
+.#####.
+##...##
+##.####
+##.##.#
+##.####
+##.....
+.#####.
+
+glyph U+005F _  advance=7 top=0 family=both
+######
+
+glyph U+0024 $  advance=7 top=8 family=both
+..##..
+.#####
+##.#..
+.####.
+..#.##
+#####.
+..##..
+..##..
+
+glyph U+003C <  advance=6 top=7 family=both
+...##
+..##.
+.##..
+##...
+.##..
+..##.
+...##
+
+glyph U+003E >  advance=6 top=7 family=both
+##...
+.##..
+..##.
+...##
+..##.
+.##..
+##...
+
+glyph U+005B [  advance=4 top=7 family=both
+###
+##.
+##.
+##.
+##.
+##.
+##.
+###
+
+glyph U+005D ]  advance=4 top=7 family=both
+###
+.##
+.##
+.##
+.##
+.##
+.##
+###
+
+glyph U+007B {  advance=5 top=7 family=both
+..##
+.##.
+.##.
+##..
+.##.
+.##.
+..##
+
+glyph U+007D }  advance=5 top=7 family=both
+##..
+.##.
+.##.
+..##
+.##.
+.##.
+##..
+
+glyph U+007C |  advance=3 top=8 family=both
+##
+##
+##
+##
+##
+##
+##
+##
+##
+
+glyph U+005E ^  advance=6 top=7 family=both
+..#..
+.###.
+##.##
+
+glyph U+0060 `  advance=4 top=7 family=both
+##.
+.##
+
+glyph U+007E ~  advance=8 top=5 family=both
+.##..##
+##.###.
+
+glyph U+00AB «  advance=8 top=6 family=both
+..##.##
+.##.##.
+##.##..
+.##.##.
+..##.##
+
+glyph U+00BB »  advance=8 top=6 family=both
+##.##..
+.##.##.
+..##.##
+.##.##.
+##.##..
+
+# --- Latin letters --------------------------------------------------------------
+
+glyph U+00DF ß  advance=7 top=7 family=serif  in the style of the serif lowercase b and h
+.####.
+##..##
+.##.##
+.##.#.
+.##.##
+.##..#
+##.##.
+
+glyph U+00DF ß  advance=8 top=7 family=sans  a capital sharp s, in the style of the plain capitals
+..####.
+.##..##
+.##..##
+.##.##.
+.##..##
+.##..##
+.##.##.

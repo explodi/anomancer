@@ -1,4 +1,4 @@
-Characters the game's labels use (origin/store-and-text, 23be00a 2026-11-29), against Anomancer's glyphs.
+Characters La Leyenda del Chupacabra's labels use (origin/store-and-text, 23be00a 2026-11-29), against fonts/Anomancer.ttf.
 
 de: uses ' ACDEGHIKLMNOPRSTUZÖÜ'
 de: all present
@@ -6,5 +6,7 @@ en: uses ' ABCDEGILMNOPRSTUY'
 en: all present
 es: uses ' ABCDEGIJMNOPRSTUVÉÑÓ'
 es: all present
+ja (not yet committed): uses 'IUいうおしちてどもをアィイオクグゲコサザシジスセタッデトバプベミムュョラリレロンー'
+ja (not yet committed): all present
 
-All languages covered.
+All covered.
