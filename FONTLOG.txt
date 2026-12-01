@@ -18,6 +18,13 @@ the hanzi of the game's Simplified Chinese labels.
 ChangeLog
 ---------
 
+2026-12-01 Version 1.401
+- Â Ã Î Ï ï in the serif are a pixel wider: their circumflex, tilde or
+  diaeresis reached past the letter into the pixel between letters, which a
+  renderer reading each glyph's advance less that pixel cut off. A mark that
+  reaches past either side of its letter now widens it, as the ogonek does.
+- Every other glyph is unchanged.
+
 2026-12-01 Version 1.400
 - Polish and Turkish, in both families: Ć Ń Ś Ź composed with the acute,
   Ż and İ with a dot above like the sheet's i, Ğ with a breve (a cup), Ş with

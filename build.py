@@ -40,7 +40,7 @@ from glyphfile import Glyph, read_glyphs
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
-VERSION = "1.400"
+VERSION = "1.401"
 RELEASE_DATE = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc)
 UPM = 1000
 PX = 100                 # font units per pixel: the em is 10 pixels
@@ -194,10 +194,10 @@ def compose_accent(base, mark, anchor=None):
         dy = max(y for _, y in bpx) + 2
     px = bpx | shifted(mpx, dx, dy)
     left = min(0, min(x for x, _ in px))
-    advance = base.advance - left
-    if mark == "ogonek":   # its tail may reach past the letter: keep the pixel between letters
-        advance = max(advance, max(x for x, _ in px) - left + 2)
-    return shifted(px, -left), advance
+    # A mark reaching past either side of the letter widens it, as the
+    # letter's own ink would: one blank pixel between letters, always.
+    right = max(x for x, _ in px) - left
+    return shifted(px, -left), max(base.advance - left, right + 2)
 
 
 def compose(glyphs):
