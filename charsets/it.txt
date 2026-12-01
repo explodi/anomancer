@@ -1,0 +1,8 @@
+# Every character Italian text needs, beyond charsets/en-es-de-ja.txt's.
+# The build fails if the font lacks any of them. Lines starting with '#' are
+# comments; every other character is required.
+
+# Letters
+ÀÈÉÌÒÙàèéìòù
+# Guillemets and quotes
+«»“”’

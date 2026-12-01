@@ -11,12 +11,26 @@ Basic Font Information
 Anomancer is the pixel font of La Leyenda del Chupacabra, from its original
 8x8 sheet: a 7-pixel serif with lowercase and digits (Anomancer), a plain face
 with squarer digits (Anomancer Sans), and in both, the accents of Spanish,
-German, French and Portuguese, hiragana, katakana, kanji and punctuation, and
+German, French, Portuguese, Italian, Polish and Turkish, hiragana, katakana, kanji and punctuation, and
 the hanzi of the game's Simplified Chinese labels.
 
 
 ChangeLog
 ---------
+
+2026-12-01 Version 1.400
+- Polish and Turkish, in both families: Ć Ń Ś Ź composed with the acute,
+  Ż and İ with a dot above like the sheet's i, Ğ with a breve (a cup), Ş with
+  Ç's cedilla, and Ą Ę with an ogonek hanging in the descender rows from the
+  letter's right foot; their lowercase in the serif (the sans maps lowercase to
+  its capitals).
+- Drawn in the sheet's style: Ł and ł, a stroke rising across the stem, and the
+  dotless ı (the serif's i without its dot; the sans draws it as I).
+- charsets/it.txt, charsets/pl.txt and charsets/tr.txt: the build fails if the
+  fonts lack a character Italian, Polish or Turkish text needs.
+- specimens/noc.png: Polish, Turkish and Italian at night.
+- The game's glyphs, the sheet, the hanzi and every glyph of 1.300 are
+  unchanged.
 
 2026-12-01 Version 1.300
 - French and Portuguese: Æ Œ æ œ drawn in the sheet's style, in both families

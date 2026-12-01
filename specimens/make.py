@@ -213,6 +213,27 @@ def oeil():
     save(im, OUT / "oeil.png")
 
 
+def noc():
+    """The meadow at night, in Polish, Turkish and Italian."""
+    im = Image.new("RGB", (272, 124), NIGHT)
+    d = ImageDraw.Draw(im)
+    sky(im, 25, 60, 70, avoid=[(8, 0, 264, 72)])
+    d.ellipse([244, 6, 258, 20], fill=MOON)
+    d.ellipse([249, 4, 262, 18], fill=NIGHT)
+    text(im, (10, 0), "GDZIE SĄ OWCE?", BONE, 2)
+    text(im, (10, 26), "Coś łazi po łące. Żadna owca nie śpi.", (200, 190, 230))
+    text(im, (10, 38), "Işıklar söndü, ağıl boş. KİMSE YOK.", (200, 190, 230))
+    text(im, (10, 50), "CHI C'È LÀ FUORI? NESSUNO.", (200, 190, 230))
+    text(im, (10, 62), "where are the sheep? the lights are out.", MUTED)
+    ground(d, im, 104, seed=14)
+    d.line([0, 98, 272, 98], fill=DUST)
+    for x in range(4, 272, 12):
+        d.line([x, 94, x, 104], fill=DUST)
+    sprite(im, (196, 86), CREATURE, {"k": (6, 4, 10), "e": EYES}, 2)
+    text(im, (10, 110), "ŻÓŁĆ GĘŚLĄ JAŹŃ  ĞİŞ ğış", (180, 170, 150))
+    save(im, OUT / "noc.png")
+
+
 def sheep():
     """Counting sheep, and one of them is not a sheep."""
     im = Image.new("RGB", (240, 100), NIGHT)
@@ -274,11 +295,13 @@ def storm():
 
 
 def added():
-    """Close-up of the glyphs drawn for the four-language set, Chinese and French, beside sheet kana."""
+    """Close-up of the glyphs drawn for the four-language set, Chinese, French, Polish and Turkish,
+    beside sheet kana."""
     lines = [("ぁぃぅぇぉ ゃゅょっ ゎ", TTF), ("ァィゥェォ ヮヵヶ ャュョッ", TTF), ("『よる』 〜 ー", TTF),
              ("《游戏》，：；", TTF),
              ("ẞ ß  – — • ° ª º", TTF), ("ẞ ß – • ° ª º", SANS),
-             ("Æ Œ Ë Ï Ÿ  æ œ ë ï ÿ", TTF), ("Æ Œ Ë Ï Ÿ", SANS)]
+             ("Æ Œ Ë Ï Ÿ  æ œ ë ï ÿ", TTF), ("Æ Œ Ë Ï Ÿ", SANS),
+             ("Ą Ę Ł Ż Ğ İ Ş", TTF), ("ą ę ł ż ğ ı ş", TTF), ("Ą Ę Ł Ż Ğ İ Ş", SANS)]
     im = Image.new("RGB", (132, 16 * len(lines) + 4), NIGHT)
     for i, (line, font) in enumerate(lines):
         text(im, (4, 2 + 16 * i), line, BONE if font == TTF else (160, 200, 230), font=font)
@@ -291,6 +314,7 @@ if __name__ == "__main__":
     yoru()
     zaici()
     oeil()
+    noc()
     sheep()
     farmer()
     storm()

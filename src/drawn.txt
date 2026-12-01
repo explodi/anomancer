@@ -534,3 +534,41 @@ glyph U+00BA º  advance=5 top=7 family=both
 ....
 ....
 ####
+
+# --- Polish and Turkish -----------------------------------------------------
+# The acutes, dots, breve, cedilla and ogonek are composed in build.py; these
+# letters have no mark to compose.
+
+glyph U+0141 Ł  advance=8 top=7 family=serif  L with a stroke rising across its stem
+##.....
+.##....
+.##.#..
+.###...
+###....
+.##...#
+##.####
+
+glyph U+0142 ł  advance=6 top=7 family=serif  l with a stroke rising across its stem
+.##..
+###..
+.##.#
+.###.
+###..
+.##..
+..##.
+
+glyph U+0131 ı  advance=5 top=5 family=serif  dotless i: the i without its dot
+.##.
+###.
+.##.
+.##.
+.###
+
+glyph U+0141 Ł  advance=8 top=7 family=sans  the plain L with a stroke rising across its stem
+##.....
+##.....
+##.##..
+####...
+##.....
+##.....
+#######

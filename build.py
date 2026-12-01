@@ -40,7 +40,7 @@ from glyphfile import Glyph, read_glyphs
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
-VERSION = "1.300"
+VERSION = "1.400"
 RELEASE_DATE = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc)
 UPM = 1000
 PX = 100                 # font units per pixel: the em is 10 pixels
@@ -57,21 +57,23 @@ CELL = 8
 CELL_TOP = 7             # a cell's top edge, in pixels above the baseline (its row 6 sits on it)
 
 KANA = "".join(chr(c) for c in range(0x3041, 0x3097)) + "".join(chr(c) for c in range(0x30A1, 0x30F7))
-ACCENTED_UPPER = "ÁÉÍÓÚÜÑÄÖÀÈÌÒÙÂÊÎÔÛÇÃÕËÏŸ"
+ACCENTED_UPPER = "ÁÉÍÓÚÜÑÄÖÀÈÌÒÙÂÊÎÔÛÇÃÕËÏŸĄĆĘŃŚŹŻĞŞ"
+# Turkish İ has no lowercase of its own (it is i), so it is composed apart from them.
+COMPOSED_UPPER = ACCENTED_UPPER + "İ"
 CHARSETS = sorted((ROOT / "charsets").glob("*.txt"))
 
 
 def charset():
     """The characters the fonts must have: everything English, Spanish, German,
-    French, Portuguese and Japanese text needs, and the Simplified Chinese of the
-    game's labels."""
+    French, Portuguese, Italian, Polish, Turkish and Japanese text needs, and the
+    Simplified Chinese of the game's labels."""
     return " " + "".join(line.strip() for path in CHARSETS for line in open(path, encoding="utf-8")
                          if line.strip() and not line.startswith("#"))
 
 
 REQUIRED = (
     "".join(chr(c) for c in range(0x20, 0x7F))
-    + ACCENTED_UPPER + ACCENTED_UPPER.lower() + "ß¡¿“”‘’„‚«»"
+    + COMPOSED_UPPER + ACCENTED_UPPER.lower() + "ß¡¿“”‘’„‚«»"
     + "".join(c for c in KANA if c not in "ゎゐゑゕゖヮヰヱヵヶ" and unicodedata.name(c, ""))
     + "ー「」、。・…゛゜"
 )
@@ -82,9 +84,13 @@ MARKS = {
     "tilde": [".##.#", "#.##."],
     "diaeresis": ["##.##"],
     "cedilla": [".#", "##"],
+    "ogonek": ["#.", ".##"],
+    "dot": ["##"],
+    "breve": ["#..#", ".##."],
 }
 MARK_OF = {"́": "acute", "̀": "grave", "̂": "circumflex", "̃": "tilde",
-           "̈": "diaeresis", "̧": "cedilla"}
+           "̈": "diaeresis", "̧": "cedilla", "̨": "ogonek", "̇": "dot", "̆": "breve"}
+HANGING = ("cedilla", "ogonek")   # marks set under the letter, in the descender rows
 
 
 # --- Reading the sources -------------------------------------------------------
@@ -168,8 +174,9 @@ def mark_pixels(name):
 
 
 def compose_accent(base, mark, anchor=None):
-    """Base glyph + mark: over the ink (one row of air), or under it for the cedilla,
-    centred on `anchor` (a column) or on the ink."""
+    """Base glyph + mark: over the ink (one row of air), centred on `anchor` (a
+    column) or on the ink; or hanging under it: the cedilla centred, the ogonek
+    from the foot of the letter's right side, curling right."""
     bpx = set(base.pixels())
     if base.char in "ij":   # drop the dot
         bpx = {(x, y) for x, y in bpx if y < 5}
@@ -178,13 +185,19 @@ def compose_accent(base, mark, anchor=None):
     xs = [x for x, _ in bpx]
     centre = anchor if anchor is not None else (min(xs) + max(xs) + 1) / 2
     dx = int(centre - mw / 2 + 0.5)
-    if mark == "cedilla":
+    if mark == "ogonek":
+        foot = max(x for x, y in bpx if y == min(y for _, y in bpx))
+        dx = foot - 1
+    if mark in HANGING:
         dy = min(y for _, y in bpx) - 1 - max(y for _, y in mpx)
     else:
         dy = max(y for _, y in bpx) + 2
     px = bpx | shifted(mpx, dx, dy)
     left = min(0, min(x for x, _ in px))
-    return shifted(px, -left), base.advance - left
+    advance = base.advance - left
+    if mark == "ogonek":   # its tail may reach past the letter: keep the pixel between letters
+        advance = max(advance, max(x for x, _ in px) - left + 2)
+    return shifted(px, -left), advance
 
 
 def compose(glyphs):
@@ -204,7 +217,7 @@ def compose(glyphs):
             added.append(from_pixels(ch, px, max(CELL, max(x for x, _ in px) + 2), "both",
                                      f"= {nfd[0]} + {mark.char}", "composed"))
     # Accented letters, for each family's own letters.
-    for family, cases in (("serif", ACCENTED_UPPER + ACCENTED_UPPER.lower()), ("sans", ACCENTED_UPPER)):
+    for family, cases in (("serif", COMPOSED_UPPER + ACCENTED_UPPER.lower()), ("sans", COMPOSED_UPPER)):
         for ch in cases:
             if (ch, family) in have:
                 continue
@@ -214,7 +227,7 @@ def compose(glyphs):
             if family == "serif" and ch.isupper():
                 # Over the stroke the game's own accents sit on (its Á É Í Ó Ú).
                 acute = have.get((unicodedata.normalize("NFC", nfd[0] + "́"), "serif"))
-                if acute is not None and nfd[1] != "̧":
+                if acute is not None and MARK_OF[nfd[1]] not in HANGING:
                     top = max(y for _, y in base.pixels())
                     xs = [x for x, y in acute.pixels() if y > top + 1]
                     anchor = (min(xs) + max(xs) + 1) / 2
@@ -289,7 +302,7 @@ def cmap_for(family, chars):
     and the full-width ASCII forms the sheet doesn't draw take the ASCII glyphs."""
     extra = {}
     if family == "sans":
-        for ch in "abcdefghijklmnopqrstuvwxyz" + ACCENTED_UPPER.lower() + "ßæœ":
+        for ch in "abcdefghijklmnopqrstuvwxyz" + ACCENTED_UPPER.lower() + "ßæœłı":
             if ch.upper() in chars and ch not in chars:
                 extra[ch] = ch.upper()
     for cp in range(0xFF01, 0xFF5F):

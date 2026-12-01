@@ -10,11 +10,13 @@
 
 ![ひつじが いない…: a dark field, a fence, a farmhouse with a lit window, red eyes by the fence. 野に 黒い かげ。家に もどれ！](specimens/yoru.png)
 
-![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, 《》，：；, ẞ ß – — • ° ª º and Æ Œ Ë Ï Ÿ æ œ ë ï ÿ in both families](specimens/added.png)
+![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, 《》，：；, ẞ ß – — • ° ª º Æ Œ Ë Ï Ÿ æ œ ë ï ÿ and Ą Ę Ł Ż Ğ İ Ş ą ę ł ż ğ ı ş in both families](specimens/added.png)
 
 ![再来一局？ under a red moon: 得分 12, 最高分 45, a sheep and the creature on the plain, 《游戏》 按下开始](specimens/zaici.png)
 
 ![UN ŒIL ROUGE: two red eyes in the maize beside a sheep. « Qui est là ? » Personne. Le maïs bouge. CADÊ AS OVELHAS? NÃO HÁ NINGUÉM AQUI. ÇA NE RESSEMBLE PAS À UN MOUTON](specimens/oeil.png)
+
+![GDZIE SĄ OWCE? under a crescent moon: Coś łazi po łące. Żadna owca nie śpi. Işıklar söndü, ağıl boş. KİMSE YOK. CHI C'È LÀ FUORI? NESSUNO. The creature by the fence](specimens/noc.png)
 
 ![CUÁNTAS OVEJAS: sheep jumping a fence, one dark shape with red eyes among them. UNA DOS TRES Y ÄRGER IM STALL](specimens/sheep.png)
 
@@ -31,6 +33,15 @@ y su hermana Anomancer Sans. Libre bajo la SIL Open Font License.
 
 **Português:** Anomancer é a fonte de La Leyenda del Chupacabra, com os acentos do português
 (Ã Õ Ç Â Ê Ô…).
+
+**Italiano:** Anomancer è il font di La Leyenda del Chupacabra, con gli accenti dell'italiano
+(À È É Ì Ò Ù).
+
+**Polski:** Anomancer to czcionka gry La Leyenda del Chupacabra, z polskimi literami
+(Ą Ć Ę Ł Ń Ó Ś Ź Ż) i cudzysłowami „ ”.
+
+**Türkçe:** Anomancer, La Leyenda del Chupacabra oyununun piksel yazı tipidir ve Türkçenin
+bütün harflerini içerir (Ç Ğ İ Ö Ş Ü ve noktasız ı).
 
 **日本語:** Anomancer は『La Leyenda del Chupacabra』のピクセルフォントです。
 ひらがな・カタカナ・漢字と、セリフ体（Anomancer）とサンセリフ体（Anomancer Sans）の英字が入っています。
@@ -52,9 +63,9 @@ Anomancer is the pixel font of *La Leyenda del Chupacabra*, from its original
 
 Both families have:
 
-- **Latin accents** for Spanish, German, French, Portuguese and Italian:
-  Á É Í Ó Ú Ü Ñ Ä Ö À È Ì Ò Ù Â Ê Î Ô Û Ç Ã Õ Ë Ï Ÿ and their lowercase, ß, ¡ ¿,
-  and the ligatures Æ Œ æ œ.
+- **Latin accents** for Spanish, German, French, Portuguese, Italian, Polish and
+  Turkish: Á É Í Ó Ú Ü Ñ Ä Ö À È Ì Ò Ù Â Ê Î Ô Û Ç Ã Õ Ë Ï Ÿ Ą Ć Ę Ł Ń Ś Ź Ż Ğ Ş
+  and their lowercase, İ and the dotless ı, ß, ¡ ¿, and the ligatures Æ Œ æ œ.
 - **ASCII**, every printable character, its full-width forms (U+FF01–U+FF5E,
   drawn as ASCII), ẞ ª º ° • and “ ” ‘ ’ „ ‚ « » – — · … © ® ™.
 - **Hiragana and katakana**, with the small kana (ぁぃぅぇぉ ゃゅょっ ゎ ァィゥェォ
@@ -133,7 +144,9 @@ differently, if either family lacks a character of
 [charsets/en-es-de-ja.txt](charsets/en-es-de-ja.txt) (everything English, Spanish,
 German and Japanese text needs, kanji aside), [charsets/fr.txt](charsets/fr.txt)
 (French: Æ Œ Ë Ï Ÿ, « » and the no-break spaces), [charsets/pt.txt](charsets/pt.txt)
-(Portuguese) or of
+(Portuguese), [charsets/it.txt](charsets/it.txt) (Italian),
+[charsets/pl.txt](charsets/pl.txt) (Polish: Ą Ć Ę Ł Ń Ó Ś Ź Ż and „ ”),
+[charsets/tr.txt](charsets/tr.txt) (Turkish: Ç Ğ İ Ö Ş Ü and ı) or of
 [charsets/zh-hans.txt](charsets/zh-hans.txt) (Chinese punctuation and the hanzi
 the game's labels use), if a hanzi leaves the 8×8 cell, if any
 point or advance is off the pixel grid, or if the game's glyphs differ from
