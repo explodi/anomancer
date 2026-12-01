@@ -452,6 +452,57 @@ glyph U+1E9E ẞ  advance=8 top=7 family=sans  the same as the sans ß
 .##..##
 .##.##.
 
+glyph U+00C6 Æ  advance=11 top=7 family=serif  A and E sharing a stem: the A's right leg is the E's
+...##.###.
+....##...#
+...###....
+..#.####..
+.#..##....
+######...#
+##..######
+
+glyph U+0152 Œ  advance=11 top=7 family=serif  O and E sharing a stem: the O's right side is the E's
+..###.###.
+.#..##...#
+##..##....
+##..####..
+##..##....
+.#..##...#
+..###.####
+
+glyph U+00E6 æ  advance=9 top=6 family=serif  a and e joined, the a's stem the e's left side
+#.......
+.###.###
+...##.##
+.####.#.
+##.###..
+.##.####
+
+glyph U+0153 œ  advance=10 top=5 family=serif  o and e joined, the o's right side the e's left
+.###..###
+##.###.##
+##..##.#.
+.##.###..
+..#######
+
+glyph U+00C6 Æ  advance=10 top=7 family=sans  the plain A and E sharing a stem
+..#######
+.##.##...
+##..##...
+########.
+##..##...
+##..##...
+##..#####
+
+glyph U+0152 Œ  advance=10 top=7 family=sans  the plain O and E sharing a stem
+.########
+##..##...
+##..##...
+##..####.
+##..##...
+##..##...
+.########
+
 glyph U+2013 –  advance=7 top=3 family=both  the en dash, a pixel longer than the hyphen
 ######
 

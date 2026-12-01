@@ -10,9 +10,11 @@
 
 ![ひつじが いない…: a dark field, a fence, a farmhouse with a lit window, red eyes by the fence. 野に 黒い かげ。家に もどれ！](specimens/yoru.png)
 
-![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, 《》，：；, ẞ ß – — • ° ª º in both families](specimens/added.png)
+![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, 《》，：；, ẞ ß – — • ° ª º and Æ Œ Ë Ï Ÿ æ œ ë ï ÿ in both families](specimens/added.png)
 
 ![再来一局？ under a red moon: 得分 12, 最高分 45, a sheep and the creature on the plain, 《游戏》 按下开始](specimens/zaici.png)
+
+![UN ŒIL ROUGE: two red eyes in the maize beside a sheep. « Qui est là ? » Personne. Le maïs bouge. CADÊ AS OVELHAS? NÃO HÁ NINGUÉM AQUI. ÇA NE RESSEMBLE PAS À UN MOUTON](specimens/oeil.png)
 
 ![CUÁNTAS OVEJAS: sheep jumping a fence, one dark shape with red eyes among them. UNA DOS TRES Y ÄRGER IM STALL](specimens/sheep.png)
 
@@ -23,6 +25,12 @@
 **Español:** Anomancer es la fuente de La Leyenda del Chupacabra: una serifa de 7 píxeles
 con minúsculas, cifras, acentos (Á É Í Ó Ú Ü Ñ Ä Ö ß ¡ ¿…), hiragana, katakana y kanji,
 y su hermana Anomancer Sans. Libre bajo la SIL Open Font License.
+
+**Français :** Anomancer est la police de La Leyenda del Chupacabra, avec les accents,
+Æ Œ, « » et les espaces insécables du français.
+
+**Português:** Anomancer é a fonte de La Leyenda del Chupacabra, com os acentos do português
+(Ã Õ Ç Â Ê Ô…).
 
 **日本語:** Anomancer は『La Leyenda del Chupacabra』のピクセルフォントです。
 ひらがな・カタカナ・漢字と、セリフ体（Anomancer）とサンセリフ体（Anomancer Sans）の英字が入っています。
@@ -45,7 +53,8 @@ Anomancer is the pixel font of *La Leyenda del Chupacabra*, from its original
 Both families have:
 
 - **Latin accents** for Spanish, German, French, Portuguese and Italian:
-  Á É Í Ó Ú Ü Ñ Ä Ö À È Ì Ò Ù Â Ê Î Ô Û Ç Ã Õ and their lowercase, ß, ¡ ¿.
+  Á É Í Ó Ú Ü Ñ Ä Ö À È Ì Ò Ù Â Ê Î Ô Û Ç Ã Õ Ë Ï Ÿ and their lowercase, ß, ¡ ¿,
+  and the ligatures Æ Œ æ œ.
 - **ASCII**, every printable character, its full-width forms (U+FF01–U+FF5E,
   drawn as ASCII), ẞ ª º ° • and “ ” ‘ ’ „ ‚ « » – — · … © ® ™.
 - **Hiragana and katakana**, with the small kana (ぁぃぅぇぉ ゃゅょっ ゎ ァィゥェォ
@@ -77,7 +86,7 @@ which the game redrew: Anomancer's J Q V X Z are the game's.
 | Voicing marks over kana | up to 1100 | in the row above the kana |
 | Ascent / descent / line gap | 1100 / 300 / 0 | 11 / 3 / 0: a 14-pixel line |
 | Advance | Latin: glyph width + 100; kana: 800 (900 where the ink reaches the cell's edge) | |
-| Space | 400 | 5 blank pixels between words |
+| Space | 400 | 5 blank pixels between words; the no-break space (U+00A0) too, the narrow no-break space (U+202F) 200 |
 
 ## Using it as a pixel font
 
@@ -122,7 +131,9 @@ python3 -m venv .venv && .venv/bin/pip install fonttools brotli pillow freetype-
 `build.py` fails if any cell of the sheet is missing from the fonts or drawn
 differently, if either family lacks a character of
 [charsets/en-es-de-ja.txt](charsets/en-es-de-ja.txt) (everything English, Spanish,
-German and Japanese text needs, kanji aside) or of
+German and Japanese text needs, kanji aside), [charsets/fr.txt](charsets/fr.txt)
+(French: Æ Œ Ë Ï Ÿ, « » and the no-break spaces), [charsets/pt.txt](charsets/pt.txt)
+(Portuguese) or of
 [charsets/zh-hans.txt](charsets/zh-hans.txt) (Chinese punctuation and the hanzi
 the game's labels use), if a hanzi leaves the 8×8 cell, if any
 point or advance is off the pixel grid, or if the game's glyphs differ from

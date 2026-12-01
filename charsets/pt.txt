@@ -1,0 +1,8 @@
+# Every character Portuguese text (Brazil and Portugal) needs, beyond
+# charsets/en-es-de-ja.txt's. The build fails if the font lacks any of them.
+# Lines starting with '#' are comments; every other character is required.
+
+# Letters
+ÁÂÃÀÇÉÊÍÓÔÕÚÜáâãàçéêíóôõúü
+# Ordinals and quotes
+ªº“”«»

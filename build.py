@@ -40,8 +40,8 @@ from glyphfile import Glyph, read_glyphs
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
-VERSION = "1.200"
-RELEASE_DATE = datetime.datetime(2026, 11, 29, tzinfo=datetime.timezone.utc)
+VERSION = "1.300"
+RELEASE_DATE = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc)
 UPM = 1000
 PX = 100                 # font units per pixel: the em is 10 pixels
 ASCENT = 11 * PX         # the voicing marks over the kana reach 11 pixels up
@@ -57,13 +57,14 @@ CELL = 8
 CELL_TOP = 7             # a cell's top edge, in pixels above the baseline (its row 6 sits on it)
 
 KANA = "".join(chr(c) for c in range(0x3041, 0x3097)) + "".join(chr(c) for c in range(0x30A1, 0x30F7))
-ACCENTED_UPPER = "ÁÉÍÓÚÜÑÄÖÀÈÌÒÙÂÊÎÔÛÇÃÕ"
+ACCENTED_UPPER = "ÁÉÍÓÚÜÑÄÖÀÈÌÒÙÂÊÎÔÛÇÃÕËÏŸ"
 CHARSETS = sorted((ROOT / "charsets").glob("*.txt"))
 
 
 def charset():
-    """The characters the fonts must have: everything English, Spanish, German and
-    Japanese text needs, and the Simplified Chinese of the game's labels."""
+    """The characters the fonts must have: everything English, Spanish, German,
+    French, Portuguese and Japanese text needs, and the Simplified Chinese of the
+    game's labels."""
     return " " + "".join(line.strip() for path in CHARSETS for line in open(path, encoding="utf-8")
                          if line.strip() and not line.startswith("#"))
 
@@ -277,6 +278,9 @@ def family_glyphs(glyphs, family):
             if g.family == fam and g.char not in out and (fam != other or not g.char.isalpha()):
                 out[g.char] = g
     out.setdefault("　", Glyph("　", [], CELL, 0, "both", "ideographic space"))
+    # French sets a no-break space inside « » and a narrow one before : ; ! ?
+    out.setdefault("\u00a0", Glyph("\u00a0", [], out[" "].advance, 0, "both", "no-break space"))
+    out.setdefault("\u202f", Glyph("\u202f", [], out[" "].advance // 2, 0, "both", "narrow no-break space"))
     return out
 
 
@@ -285,7 +289,7 @@ def cmap_for(family, chars):
     and the full-width ASCII forms the sheet doesn't draw take the ASCII glyphs."""
     extra = {}
     if family == "sans":
-        for ch in "abcdefghijklmnopqrstuvwxyz" + ACCENTED_UPPER.lower() + "ß":
+        for ch in "abcdefghijklmnopqrstuvwxyz" + ACCENTED_UPPER.lower() + "ßæœ":
             if ch.upper() in chars and ch not in chars:
                 extra[ch] = ch.upper()
     for cp in range(0xFF01, 0xFF5F):

@@ -141,7 +141,7 @@ def specimen():
     text(im, (10, 20), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", BONE)
     text(im, (10, 31), "abcdefghijklmnopqrstuvwxyz", BONE)
     text(im, (10, 42), "0123456789 ¡¿!? &", EMBER)
-    text(im, (10, 53), "ÁÉÍÓÚ ÜÑ ÄÖ áéíóú üñ äöß", EMBER)
+    text(im, (10, 53), "ÁÉÍÓÚ ÜÑ ÄÖ ÇÃ ÆŒ áéíóú üñ äöß çã æœ", EMBER)
     text(im, (10, 67), "La noche más oscura del año", (200, 190, 230))
     text(im, (10, 79), "ÄNDERN ÖFFNEN MENÜ PUNKTESTÄNDE", (200, 190, 230))
     text(im, (10, 93), "チュパカブラが くる。 ひつじを まもれ！", (255, 200, 210))
@@ -191,6 +191,26 @@ def zaici():
     sprite(im, (40, 68), SHEEP, {"w": WOOL, "k": (40, 36, 40)}, 2)
     text(im, (10, 84), "《游戏》 按下开始", (180, 170, 150))
     save(im, OUT / "zaici.png")
+
+
+def oeil():
+    """A red eye in the maize, in French and Brazilian Portuguese."""
+    im = Image.new("RGB", (272, 112), NIGHT)
+    d = ImageDraw.Draw(im)
+    sky(im, 21, 60, 70, avoid=[(8, 0, 264, 60)])
+    d.ellipse([244, 6, 258, 20], fill=MOON)
+    text(im, (10, 0), "UN ŒIL ROUGE", BONE, 2)
+    text(im, (10, 26), "«\u00a0Qui est là\u202f?\u00a0» Personne. Le maïs bouge.", (200, 190, 230))
+    text(im, (10, 38), "CADÊ AS OVELHAS? NÃO HÁ NINGUÉM AQUI.", (200, 190, 230))
+    text(im, (10, 50), "a red eye. who's there? the maize moves.", MUTED)
+    ground(d, im, 92, seed=6)
+    for x in range(132, 272, 7):
+        d.line([x, 91, x, 74 + (x * 7) % 5], fill=(70, 96, 50))
+    for x in (188, 193):
+        im.putpixel((x, 80), EYES)
+    sprite(im, (40, 82), SHEEP, {"w": WOOL, "k": (40, 36, 40)}, 2)
+    text(im, (10, 98), "ÇA NE RESSEMBLE PAS À UN MOUTON", (180, 170, 150))
+    save(im, OUT / "oeil.png")
 
 
 def sheep():
@@ -254,10 +274,11 @@ def storm():
 
 
 def added():
-    """Close-up of the glyphs drawn for the four-language set and Chinese, beside sheet kana."""
+    """Close-up of the glyphs drawn for the four-language set, Chinese and French, beside sheet kana."""
     lines = [("ぁぃぅぇぉ ゃゅょっ ゎ", TTF), ("ァィゥェォ ヮヵヶ ャュョッ", TTF), ("『よる』 〜 ー", TTF),
              ("《游戏》，：；", TTF),
-             ("ẞ ß  – — • ° ª º", TTF), ("ẞ ß – • ° ª º", SANS)]
+             ("ẞ ß  – — • ° ª º", TTF), ("ẞ ß – • ° ª º", SANS),
+             ("Æ Œ Ë Ï Ÿ  æ œ ë ï ÿ", TTF), ("Æ Œ Ë Ï Ÿ", SANS)]
     im = Image.new("RGB", (132, 16 * len(lines) + 4), NIGHT)
     for i, (line, font) in enumerate(lines):
         text(im, (4, 2 + 16 * i), line, BONE if font == TTF else (160, 200, 230), font=font)
@@ -269,6 +290,7 @@ if __name__ == "__main__":
     specimen()
     yoru()
     zaici()
+    oeil()
     sheep()
     farmer()
     storm()
