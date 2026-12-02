@@ -63,7 +63,7 @@ ACCENTED_UPPER = "ÁÉÍÓÚÜÑÄÖÀÈÌÒÙÂÊÎÔÛÇÃÕËÏŸĄĆĘŃŚŹ
 # lowercase, so İ and Й are composed apart from them.
 COMPOSED_UPPER = ACCENTED_UPPER + "İЙ"
 # Cyrillic capitals drawn as the Latin capitals they look like: the cmap maps
-# them to those glyphs.
+# them to those glyphs, unless the family draws its own (the serif's Н).
 CYRILLIC_AS_LATIN = dict(zip("АВЕЁКМНОРСТХ", "ABEËKMHOPCTX"))
 CHARSETS = sorted((ROOT / "charsets").glob("*.txt"))
 
@@ -306,8 +306,10 @@ def family_glyphs(glyphs, family):
 def cmap_for(family, chars):
     """Characters the font maps to another's glyph: the sans has no lowercase,
     the full-width ASCII forms the sheet doesn't draw take the ASCII glyphs, and
-    Cyrillic capitals that look Latin take the Latin ones."""
-    extra = {cyrillic: latin for cyrillic, latin in CYRILLIC_AS_LATIN.items() if latin in chars}
+    Cyrillic capitals that look Latin, and that the family doesn't draw, take
+    the Latin ones."""
+    extra = {cyrillic: latin for cyrillic, latin in CYRILLIC_AS_LATIN.items()
+             if latin in chars and cyrillic not in chars}
     if family == "sans":
         for ch in "abcdefghijklmnopqrstuvwxyz" + ACCENTED_UPPER.lower() + "ßæœłı":
             if ch.upper() in chars and ch not in chars:

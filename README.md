@@ -10,7 +10,7 @@
 
 ![ひつじが いない…: a dark field, a fence, a farmhouse with a lit window, red eyes by the fence. 野に 黒い かげ。家に もどれ！](specimens/yoru.png)
 
-![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, 《》，：；, ẞ ß – — • ° ª º Æ Œ Ë Ï Ÿ æ œ ë ï ÿ Ą Ę Ł Ż Ğ İ Ş ą ę ł ż ğ ı ş and Б Г Д Ж З И Й Л П У Ч Ш Щ Ы Ю Я in both families](specimens/added.png)
+![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, 《》，：；, ẞ ß – — • ° ª º Æ Œ Ë Ï Ÿ æ œ ë ï ÿ Ą Ę Ł Ż Ğ İ Ş ą ę ł ż ğ ı ş and Б Г Д Ж З И Й Л П У Ч Ш Щ Ы Ю Я in both families, with the serif's Н](specimens/added.png)
 
 ![再来一局？ under a red moon: 得分 12, 最高分 45, a sheep and the creature on the plain, 《游戏》 按下开始](specimens/zaici.png)
 
@@ -76,9 +76,10 @@ Both families have:
   labels ([charsets/ru-labels.txt](charsets/ru-labels.txt),
   [charsets/uk-labels.txt](charsets/uk-labels.txt); not a full Cyrillic font,
   and no Cyrillic lowercase yet): Б Г Д Ж З И Л П У Ч Ш Щ Ы Ю Я drawn from each
-  family's own capitals (Д's feet and Щ's tail hang a row below the baseline),
-  Й composed with Ğ's breve, and А В Е Ё К М Н О Р С Т Х drawn by the Latin
-  A B E Ë K M H O P C T X.
+  family's own capitals, all within the capitals' 7 pixels (Д stands on its
+  feet, Щ ends in a spur), Й composed with Ğ's breve, and А В Е Ё К М О Р С Т Х
+  drawn by the Latin A B E Ë K M O P C T X. The serif draws its own Н, with a
+  crossbar joining both stems (the game's H joins it to one); the sans Н is its H.
 - **ASCII**, every printable character, its full-width forms (U+FF01–U+FF5E,
   drawn as ASCII), ẞ ª º ° • and “ ” ‘ ’ „ ‚ « » – — · … © ® ™.
 - **Hiragana and katakana**, with the small kana (ぁぃぅぇぉ ゃゅょっ ゎ ァィゥェォ

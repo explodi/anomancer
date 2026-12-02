@@ -578,9 +578,12 @@ glyph U+0141 Ł  advance=8 top=7 family=sans  the plain L with a stroke rising a
 # that no Latin capital draws (charsets/ru-labels.txt, uk-labels.txt). Each is
 # cut from the serif capitals of src/game.txt, keeping their quirks: stems
 # whose top and foot step a pixel left, bars a pixel apart from the stem, thick
-# strokes on the left and thin ones on the right. Д and Щ reach into the first
-# descender row. А В Е Ё К М Н О Р С Т Х are the Latin glyphs (build.py maps
-# them), and Й is И with Ğ's breve (composed in build.py).
+# strokes on the left and thin ones on the right. Every one stands within the
+# capitals' 7 rows: Д's feet stand on the baseline and Щ ends in a spur, as the
+# game's capitals hang nothing below it. А В Е Ё К М О Р С Т Х, and the sans Н,
+# are the Latin glyphs (build.py maps them); the serif Н is drawn, since the
+# game's H joins its crossbar to one stem only. Й is И with Ğ's breve (composed
+# in build.py).
 
 glyph U+0411 Б  advance=8 top=7 family=serif  E's top and middle bar over B's lower bowl
 ##.###.
@@ -600,15 +603,14 @@ glyph U+0413 Г  advance=8 top=7 family=serif  F without its middle bar
 .##....
 ##.....
 
-glyph U+0414 Д  advance=9 top=7 family=serif  A's thin left leg, H's right stem, a base with feet in the descender row
-..######
-..#..##.
-..#..##.
-.#...##.
-.#...##.
-#....##.
-########
-##....##
+glyph U+0414 Д  advance=10 top=7 family=serif  A's thin left leg and H's right stem on a base wider than both, its feet on the baseline
+...######
+...#..##.
+...#..##.
+..#...##.
+.#....##.
+#########
+##.....##
 
 glyph U+0416 Ж  advance=11 top=7 family=serif  K's arms on both sides of one stem
 ###.##.###
@@ -636,6 +638,15 @@ glyph U+0418 И  advance=9 top=7 family=serif  N's stems with its diagonal turne
 .###..#.
 .##...#.
 ##...#..
+
+glyph U+041D Н  advance=9 top=7 family=serif  H with its crossbar joining both stems
+##....##
+.##..##.
+.##..##.
+.######.
+.##..##.
+.##..##.
+##....##
 
 glyph U+041B Л  advance=9 top=7 family=serif  Д without its base: the thin leg ends in A's foot
 ..######
@@ -682,15 +693,14 @@ glyph U+0428 Ш  advance=10 top=7 family=serif  three stems on a base: H's left 
 .##.#.##.
 ##.######
 
-glyph U+0429 Щ  advance=10 top=7 family=serif  Ш with a tail under its base's right end, like Д's foot
-##..#..##
-.##.#.##.
-.##.#.##.
-.##.#.##.
-.##.#.##.
-.##.#.##.
-##.######
-.......##
+glyph U+0429 Щ  advance=11 top=7 family=serif  Ш whose base runs on past the right stem and ends in a spur, as L's and E's do
+##..#..##.
+.##.#.##..
+.##.#.##..
+.##.#.##..
+.##.#.##..
+.##.#.##.#
+##.#######
 
 glyph U+042B Ы  advance=12 top=7 family=serif  B's lower bowl on a stem, and I
 ##.......##
@@ -737,15 +747,14 @@ glyph U+0413 Г  advance=7 top=7 family=sans  the plain F without its middle bar
 ##....
 ##....
 
-glyph U+0414 Д  advance=9 top=7 family=sans  a slanting left leg, a straight right one, a base with feet in the descender row
-..######
-..##..##
-..##..##
-.##...##
-.##...##
-##....##
-########
-##....##
+glyph U+0414 Д  advance=10 top=7 family=sans  a slanting left leg and a straight right one on a base wider than both, its feet on the baseline
+...#####.
+...##.##.
+..##..##.
+..##..##.
+.##...##.
+#########
+##.....##
 
 glyph U+0416 Ж  advance=11 top=7 family=sans  the plain X's arms through a stem
 #...##...#
@@ -819,15 +828,14 @@ glyph U+0428 Ш  advance=8 top=7 family=sans  three stems on a base, the middle 
 ##.#.##
 #######
 
-glyph U+0429 Щ  advance=9 top=7 family=sans  Ш with a tail under its base's right end, like Д's foot
-##.#.##.
-##.#.##.
-##.#.##.
-##.#.##.
-##.#.##.
-##.#.##.
-########
-......##
+glyph U+0429 Щ  advance=10 top=7 family=sans  Ш whose base runs on two pixels past the right stem
+##.#.##..
+##.#.##..
+##.#.##..
+##.#.##..
+##.#.##..
+##.#.##..
+#########
 
 glyph U+042B Ы  advance=10 top=7 family=sans  the plain B's lower bowl on a stem, and a stem
 ##.....##

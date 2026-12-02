@@ -302,8 +302,8 @@ def added():
              ("ẞ ß  – — • ° ª º", TTF), ("ẞ ß – • ° ª º", SANS),
              ("Æ Œ Ë Ï Ÿ  æ œ ë ï ÿ", TTF), ("Æ Œ Ë Ï Ÿ", SANS),
              ("Ą Ę Ł Ż Ğ İ Ş", TTF), ("ą ę ł ż ğ ı ş", TTF), ("Ą Ę Ł Ż Ğ İ Ş", SANS),
-             ("БГДЖЗИЙЛПУЧШЩЫЮЯ", TTF), ("БГДЖЗИЙЛПУЧШЩЫЮЯ", SANS)]
-    im = Image.new("RGB", (152, 16 * len(lines) + 4), NIGHT)
+             ("БГДЖЗИЙЛНПУЧШЩЫЮЯ", TTF), ("БГДЖЗИЙЛПУЧШЩЫЮЯ", SANS)]
+    im = Image.new("RGB", (164, 16 * len(lines) + 4), NIGHT)
     for i, (line, font) in enumerate(lines):
         text(im, (4, 2 + 16 * i), line, BONE if font == TTF else (160, 200, 230), font=font)
     save(im, OUT / "added.png", scale=8)

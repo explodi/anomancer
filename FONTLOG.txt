@@ -22,13 +22,16 @@ ChangeLog
 2026-12-02 Version 1.500
 - The Cyrillic capitals of La Leyenda del Chupacabra's Russian and Ukrainian
   labels, in both families. Drawn from each family's own capitals: Б (E's top
-  over B's lower bowl), Г (F without its bar), Д (A's thin leg, H's right stem
-  and a base whose feet take the first descender row), Ж (K's arms on both
-  sides of a stem), З, И (N's diagonal turned), Л, П (H's stems under a bar),
-  У (Y's arms over J's hook), Ч (U's arms, the right one running on), Ш, Щ (Ш
-  with a tail like Д's foot), Ы, Ю (a stem barred to O) and Я (R turned
-  around). Й is И with Ğ's breve. А В Е Ё К М Н О Р С Т Х map to the Latin
-  A B E Ë K M H O P C T X. No Cyrillic lowercase yet.
+  over B's lower bowl), Г (F without its bar), Д (A's thin leg and H's right
+  stem on a wider base, its feet on the baseline), Ж (K's arms on both sides
+  of a stem), З, И (N's diagonal turned), Л, П (H's stems under a bar), У
+  (Y's arms over J's hook), Ч (U's arms, the right one running on), Ш, Щ (Ш
+  whose base runs on past the stem, to a spur in the serif), Ы, Ю (a stem
+  barred to O) and Я (R turned around). None hangs below the baseline. Й is
+  И with Ğ's breve. The serif draws Н, an H whose crossbar joins both stems
+  (the game's H, kept as it is, joins it to one); the sans Н is its H.
+  А В Е Ё К М О Р С Т Х map to the Latin A B E Ë K M O P C T X. No Cyrillic
+  lowercase yet.
 - charsets/ru-labels.txt and charsets/uk-labels.txt: the build fails if
   either family lacks a capital the game's Russian or Ukrainian labels use.
 - The game's glyphs, the sheet, the hanzi and every glyph of 1.401 are

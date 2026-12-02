@@ -3,7 +3,7 @@
 # The build fails if the font lacks any of them. Lines starting with '#' are
 # comments; every other character is required.
 
-# Drawn in the capitals' style
-ГДЗИЙЛПУШЮЯ
-# The Latin capitals' glyphs
-АВЕКМНОРСТХ
+# Drawn in the capitals' style (Н in the serif; the sans draws it as its H)
+ГДЗИЙЛНПУШЮЯ
+# Drawn as the Latin capitals
+АВЕКМОРСТХ
