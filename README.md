@@ -10,7 +10,7 @@
 
 ![ひつじが いない…: a dark field, a fence, a farmhouse with a lit window, red eyes by the fence. 野に 黒い かげ。家に もどれ！](specimens/yoru.png)
 
-![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, 《》，：；, ẞ ß – — • ° ª º Æ Œ Ë Ï Ÿ æ œ ë ï ÿ and Ą Ę Ł Ż Ğ İ Ş ą ę ł ż ğ ı ş in both families](specimens/added.png)
+![Close-up of the drawn glyphs: ぁぃぅぇぉ ゎ beside ゃゅょっ, ヮヵヶ, 『』〜ー, 《》，：；, ẞ ß – — • ° ª º Æ Œ Ë Ï Ÿ æ œ ë ï ÿ Ą Ę Ł Ż Ğ İ Ş ą ę ł ż ğ ı ş and Б Г Д Ж З И Й Л П У Ч Ш Щ Ы Ю Я in both families](specimens/added.png)
 
 ![再来一局？ under a red moon: 得分 12, 最高分 45, a sheep and the creature on the plain, 《游戏》 按下开始](specimens/zaici.png)
 
@@ -43,6 +43,12 @@ y su hermana Anomancer Sans. Libre bajo la SIL Open Font License.
 **Türkçe:** Anomancer, La Leyenda del Chupacabra oyununun piksel yazı tipidir ve Türkçenin
 bütün harflerini içerir (Ç Ğ İ Ö Ş Ü ve noktasız ı).
 
+**Русский:** Anomancer — пиксельный шрифт игры La Leyenda del Chupacabra; в нём есть
+заглавные буквы кириллицы, которые нужны русским надписям игры (строчных пока нет).
+
+**Українська:** Anomancer — піксельний шрифт гри La Leyenda del Chupacabra; у ньому є
+великі літери кирилиці, потрібні для українських написів гри (малих поки немає).
+
 **日本語:** Anomancer は『La Leyenda del Chupacabra』のピクセルフォントです。
 ひらがな・カタカナ・漢字と、セリフ体（Anomancer）とサンセリフ体（Anomancer Sans）の英字が入っています。
 
@@ -66,6 +72,13 @@ Both families have:
 - **Latin accents** for Spanish, German, French, Portuguese, Italian, Polish and
   Turkish: Á É Í Ó Ú Ü Ñ Ä Ö À È Ì Ò Ù Â Ê Î Ô Û Ç Ã Õ Ë Ï Ÿ Ą Ć Ę Ł Ń Ś Ź Ż Ğ Ş
   and their lowercase, İ and the dotless ı, ß, ¡ ¿, and the ligatures Æ Œ æ œ.
+- **Cyrillic capitals** for La Leyenda del Chupacabra's Russian and Ukrainian
+  labels ([charsets/ru-labels.txt](charsets/ru-labels.txt),
+  [charsets/uk-labels.txt](charsets/uk-labels.txt); not a full Cyrillic font,
+  and no Cyrillic lowercase yet): Б Г Д Ж З И Л П У Ч Ш Щ Ы Ю Я drawn from each
+  family's own capitals (Д's feet and Щ's tail hang a row below the baseline),
+  Й composed with Ğ's breve, and А В Е Ё К М Н О Р С Т Х drawn by the Latin
+  A B E Ë K M H O P C T X.
 - **ASCII**, every printable character, its full-width forms (U+FF01–U+FF5E,
   drawn as ASCII), ẞ ª º ° • and “ ” ‘ ’ „ ‚ « » – — · … © ® ™.
 - **Hiragana and katakana**, with the small kana (ぁぃぅぇぉ ゃゅょっ ゎ ァィゥェォ
@@ -146,9 +159,11 @@ German and Japanese text needs, kanji aside), [charsets/fr.txt](charsets/fr.txt)
 (French: Æ Œ Ë Ï Ÿ, « » and the no-break spaces), [charsets/pt.txt](charsets/pt.txt)
 (Portuguese), [charsets/it.txt](charsets/it.txt) (Italian),
 [charsets/pl.txt](charsets/pl.txt) (Polish: Ą Ć Ę Ł Ń Ó Ś Ź Ż and „ ”),
-[charsets/tr.txt](charsets/tr.txt) (Turkish: Ç Ğ İ Ö Ş Ü and ı) or of
+[charsets/tr.txt](charsets/tr.txt) (Turkish: Ç Ğ İ Ö Ş Ü and ı),
 [charsets/zh-hans.txt](charsets/zh-hans.txt) (Chinese punctuation and the hanzi
-the game's labels use), if a hanzi leaves the 8×8 cell, if any
+the game's labels use) or of [charsets/ru-labels.txt](charsets/ru-labels.txt)
+and [charsets/uk-labels.txt](charsets/uk-labels.txt) (the Cyrillic capitals the
+game's Russian and Ukrainian labels use), if a hanzi leaves the 8×8 cell, if any
 point or advance is off the pixel grid, or if the game's glyphs differ from
 v1.000. `tools/check_coverage.py` checks the characters of the game's labels.
 

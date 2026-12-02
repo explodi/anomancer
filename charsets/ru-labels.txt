@@ -1,0 +1,9 @@
+# The Cyrillic capitals La Leyenda del Chupacabra's Russian labels use: not
+# everything Russian text needs (the fonts have no Cyrillic lowercase).
+# The build fails if the font lacks any of them. Lines starting with '#' are
+# comments; every other character is required.
+
+# Drawn in the capitals' style
+БГДЖЗИЙПЧЩЫЮ
+# The Latin capitals' glyphs
+АВЕЁКМНОРСТ

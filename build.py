@@ -10,8 +10,9 @@ Sources, in order of precedence:
   original sheet;
 - src/hanzi.txt: hanzi copied from Fusion Pixel Font (tools/import_hanzi.py);
 - glyphs composed here from those: voiced kana (base + ゛ or ゜ in the row above,
-  as the sheet sets them), accented Latin letters (base + mark), ‘ „ and the
-  sans ¡ ¿ (turned or lowered from their partners).
+  as the sheet sets them), accented Latin letters and Й (base + mark), ‘ „ and
+  the sans ¡ ¿ (turned or lowered from their partners);
+- the Cyrillic capitals that look like Latin ones, mapped to those glyphs.
 
 Writes fonts/Anomancer.ttf, fonts/AnomancerSans.ttf and their .woff2 (pixel
 outlines: 100 font units per pixel, 1000 per em) and fonts/*-sheet.png, then
@@ -40,8 +41,8 @@ from glyphfile import Glyph, read_glyphs
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
-VERSION = "1.401"
-RELEASE_DATE = datetime.datetime(2026, 12, 1, tzinfo=datetime.timezone.utc)
+VERSION = "1.500"
+RELEASE_DATE = datetime.datetime(2026, 12, 2, tzinfo=datetime.timezone.utc)
 UPM = 1000
 PX = 100                 # font units per pixel: the em is 10 pixels
 ASCENT = 11 * PX         # the voicing marks over the kana reach 11 pixels up
@@ -58,15 +59,20 @@ CELL_TOP = 7             # a cell's top edge, in pixels above the baseline (its 
 
 KANA = "".join(chr(c) for c in range(0x3041, 0x3097)) + "".join(chr(c) for c in range(0x30A1, 0x30F7))
 ACCENTED_UPPER = "ÁÉÍÓÚÜÑÄÖÀÈÌÒÙÂÊÎÔÛÇÃÕËÏŸĄĆĘŃŚŹŻĞŞ"
-# Turkish İ has no lowercase of its own (it is i), so it is composed apart from them.
-COMPOSED_UPPER = ACCENTED_UPPER + "İ"
+# Turkish İ has no lowercase of its own (it is i), and the fonts have no Cyrillic
+# lowercase, so İ and Й are composed apart from them.
+COMPOSED_UPPER = ACCENTED_UPPER + "İЙ"
+# Cyrillic capitals drawn as the Latin capitals they look like: the cmap maps
+# them to those glyphs.
+CYRILLIC_AS_LATIN = dict(zip("АВЕЁКМНОРСТХ", "ABEËKMHOPCTX"))
 CHARSETS = sorted((ROOT / "charsets").glob("*.txt"))
 
 
 def charset():
     """The characters the fonts must have: everything English, Spanish, German,
-    French, Portuguese, Italian, Polish, Turkish and Japanese text needs, and the
-    Simplified Chinese of the game's labels."""
+    French, Portuguese, Italian, Polish, Turkish and Japanese text needs, the
+    Simplified Chinese of the game's labels and the Cyrillic capitals of its
+    Russian and Ukrainian labels."""
     return " " + "".join(line.strip() for path in CHARSETS for line in open(path, encoding="utf-8")
                          if line.strip() and not line.startswith("#"))
 
@@ -299,8 +305,9 @@ def family_glyphs(glyphs, family):
 
 def cmap_for(family, chars):
     """Characters the font maps to another's glyph: the sans has no lowercase,
-    and the full-width ASCII forms the sheet doesn't draw take the ASCII glyphs."""
-    extra = {}
+    the full-width ASCII forms the sheet doesn't draw take the ASCII glyphs, and
+    Cyrillic capitals that look Latin take the Latin ones."""
+    extra = {cyrillic: latin for cyrillic, latin in CYRILLIC_AS_LATIN.items() if latin in chars}
     if family == "sans":
         for ch in "abcdefghijklmnopqrstuvwxyz" + ACCENTED_UPPER.lower() + "ßæœłı":
             if ch.upper() in chars and ch not in chars:

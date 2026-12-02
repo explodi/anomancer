@@ -296,13 +296,14 @@ def storm():
 
 def added():
     """Close-up of the glyphs drawn for the four-language set, Chinese, French, Polish and Turkish,
-    beside sheet kana."""
+    and the Cyrillic capitals, beside sheet kana."""
     lines = [("ぁぃぅぇぉ ゃゅょっ ゎ", TTF), ("ァィゥェォ ヮヵヶ ャュョッ", TTF), ("『よる』 〜 ー", TTF),
              ("《游戏》，：；", TTF),
              ("ẞ ß  – — • ° ª º", TTF), ("ẞ ß – • ° ª º", SANS),
              ("Æ Œ Ë Ï Ÿ  æ œ ë ï ÿ", TTF), ("Æ Œ Ë Ï Ÿ", SANS),
-             ("Ą Ę Ł Ż Ğ İ Ş", TTF), ("ą ę ł ż ğ ı ş", TTF), ("Ą Ę Ł Ż Ğ İ Ş", SANS)]
-    im = Image.new("RGB", (132, 16 * len(lines) + 4), NIGHT)
+             ("Ą Ę Ł Ż Ğ İ Ş", TTF), ("ą ę ł ż ğ ı ş", TTF), ("Ą Ę Ł Ż Ğ İ Ş", SANS),
+             ("БГДЖЗИЙЛПУЧШЩЫЮЯ", TTF), ("БГДЖЗИЙЛПУЧШЩЫЮЯ", SANS)]
+    im = Image.new("RGB", (152, 16 * len(lines) + 4), NIGHT)
     for i, (line, font) in enumerate(lines):
         text(im, (4, 2 + 16 * i), line, BONE if font == TTF else (160, 200, 230), font=font)
     save(im, OUT / "added.png", scale=8)
